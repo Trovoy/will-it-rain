@@ -1,0 +1,2355 @@
+﻿{
+    "status":  "ok",
+    "api_version":  "v2.6",
+    "api_status":  "active",
+    "lang":  "zh_CN",
+    "unit":  "metric:v2",
+    "tzshift":  28800,
+    "timezone":  "Asia/Shanghai",
+    "server_time":  1797493094,
+    "location":  [
+                     31.2304,
+                     121.4737
+                 ],
+    "result":  {
+                   "alert":  {
+                                 "status":  "ok",
+                                 "content":  [
+
+                                             ],
+                                 "adcodes":  [
+                                                 {
+                                                     "adcode":  310000,
+                                                     "name":  "上海市"
+                                                 },
+                                                 {
+                                                     "adcode":  310100,
+                                                     "name":  "上海城区"
+                                                 },
+                                                 {
+                                                     "adcode":  310101,
+                                                     "name":  "黄浦区"
+                                                 }
+                                             ]
+                             },
+                   "realtime":  {
+                                    "status":  "ok",
+                                    "temperature":  7.58,
+                                    "humidity":  0.48,
+                                    "cloudrate":  0.0,
+                                    "skycon":  "CLEAR_DAY",
+                                    "visibility":  20.75,
+                                    "dswrf":  325.8,
+                                    "wind":  {
+                                                 "speed":  4.17,
+                                                 "direction":  328.78
+                                             },
+                                    "pressure":  102665.89,
+                                    "apparent_temperature":  5.4,
+                                    "precipitation":  {
+                                                          "local":  {
+                                                                        "status":  "ok",
+                                                                        "datasource":  "radar",
+                                                                        "intensity":  0.0
+                                                                    },
+                                                          "nearest":  {
+                                                                          "status":  "ok",
+                                                                          "distance":  136.88,
+                                                                          "intensity":  1.5705
+                                                                      }
+                                                      },
+                                    "air_quality":  {
+                                                        "pm25":  44,
+                                                        "pm10":  51,
+                                                        "o3":  53,
+                                                        "so2":  6,
+                                                        "no2":  36,
+                                                        "co":  0.8,
+                                                        "aqi":  {
+                                                                    "chn":  68,
+                                                                    "usa":  121
+                                                                },
+                                                        "description":  {
+                                                                            "chn":  "良",
+                                                                            "usa":  "轻度污染"
+                                                                        }
+                                                    },
+                                    "life_index":  {
+                                                       "ultraviolet":  {
+                                                                           "index":  2,
+                                                                           "desc":  "很弱"
+                                                                       },
+                                                       "comfort":  {
+                                                                       "index":  7,
+                                                                       "desc":  "冷"
+                                                                   }
+                                                   }
+                                },
+                   "hourly":  {
+                                  "status":  "ok",
+                                  "description":  "多云，明天中午11点钟后转小雨",
+                                  "precipitation":  [
+                                                        {
+                                                            "datetime":  "2026-12-17T15:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T16:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T17:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T18:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T19:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T20:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T21:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T22:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-17T23:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T00:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T01:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T02:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T03:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T04:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T05:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T06:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T07:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T08:00+08:00",
+                                                            "value":  0.0673,
+                                                            "probability":  60
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T09:00+08:00",
+                                                            "value":  0.0559,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T10:00+08:00",
+                                                            "value":  0.0,
+                                                            "probability":  0
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T11:00+08:00",
+                                                            "value":  0.1258,
+                                                            "probability":  60
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T12:00+08:00",
+                                                            "value":  0.8333,
+                                                            "probability":  60
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T13:00+08:00",
+                                                            "value":  1.5046,
+                                                            "probability":  70
+                                                        },
+                                                        {
+                                                            "datetime":  "2026-12-18T14:00+08:00",
+                                                            "value":  0.7578,
+                                                            "probability":  60
+                                                        }
+                                                    ],
+                                  "temperature":  [
+                                                      {
+                                                          "datetime":  "2026-12-17T15:00+08:00",
+                                                          "value":  7.58
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T16:00+08:00",
+                                                          "value":  6.99
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T17:00+08:00",
+                                                          "value":  5.86
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T18:00+08:00",
+                                                          "value":  5.08
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T19:00+08:00",
+                                                          "value":  4.17
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T20:00+08:00",
+                                                          "value":  3.95
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T21:00+08:00",
+                                                          "value":  3.61
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T22:00+08:00",
+                                                          "value":  3.28
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-17T23:00+08:00",
+                                                          "value":  3.4
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T00:00+08:00",
+                                                          "value":  3.07
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T01:00+08:00",
+                                                          "value":  3.01
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T02:00+08:00",
+                                                          "value":  3.36
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T03:00+08:00",
+                                                          "value":  4.14
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T04:00+08:00",
+                                                          "value":  4.53
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T05:00+08:00",
+                                                          "value":  4.4
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T06:00+08:00",
+                                                          "value":  4.77
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T07:00+08:00",
+                                                          "value":  5.74
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T08:00+08:00",
+                                                          "value":  6.73
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T09:00+08:00",
+                                                          "value":  7.88
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T10:00+08:00",
+                                                          "value":  8.38
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T11:00+08:00",
+                                                          "value":  8.57
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T12:00+08:00",
+                                                          "value":  8.68
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T13:00+08:00",
+                                                          "value":  8.49
+                                                      },
+                                                      {
+                                                          "datetime":  "2026-12-18T14:00+08:00",
+                                                          "value":  8.34
+                                                      }
+                                                  ],
+                                  "apparent_temperature":  [
+                                                               {
+                                                                   "datetime":  "2026-12-17T15:00+08:00",
+                                                                   "value":  5.4
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T16:00+08:00",
+                                                                   "value":  4.7
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T17:00+08:00",
+                                                                   "value":  3.6
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T18:00+08:00",
+                                                                   "value":  2.8
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T19:00+08:00",
+                                                                   "value":  1.8
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T20:00+08:00",
+                                                                   "value":  1.7
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T21:00+08:00",
+                                                                   "value":  1.3
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T22:00+08:00",
+                                                                   "value":  1.0
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-17T23:00+08:00",
+                                                                   "value":  1.0
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T00:00+08:00",
+                                                                   "value":  0.7
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T01:00+08:00",
+                                                                   "value":  0.6
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T02:00+08:00",
+                                                                   "value":  1.1
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T03:00+08:00",
+                                                                   "value":  2.0
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T04:00+08:00",
+                                                                   "value":  2.4
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T05:00+08:00",
+                                                                   "value":  2.3
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T06:00+08:00",
+                                                                   "value":  2.8
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T07:00+08:00",
+                                                                   "value":  3.9
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T08:00+08:00",
+                                                                   "value":  4.9
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T09:00+08:00",
+                                                                   "value":  5.9
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T10:00+08:00",
+                                                                   "value":  6.3
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T11:00+08:00",
+                                                                   "value":  6.6
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T12:00+08:00",
+                                                                   "value":  6.7
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T13:00+08:00",
+                                                                   "value":  6.2
+                                                               },
+                                                               {
+                                                                   "datetime":  "2026-12-18T14:00+08:00",
+                                                                   "value":  6.0
+                                                               }
+                                                           ],
+                                  "wind":  [
+                                               {
+                                                   "datetime":  "2026-12-17T15:00+08:00",
+                                                   "speed":  4.17,
+                                                   "direction":  328.78
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T16:00+08:00",
+                                                   "speed":  4.43,
+                                                   "direction":  359.07
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T17:00+08:00",
+                                                   "speed":  4.09,
+                                                   "direction":  16.36
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T18:00+08:00",
+                                                   "speed":  3.84,
+                                                   "direction":  10.26
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T19:00+08:00",
+                                                   "speed":  3.82,
+                                                   "direction":  8.13
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T20:00+08:00",
+                                                   "speed":  3.8,
+                                                   "direction":  14.83
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T21:00+08:00",
+                                                   "speed":  4.08,
+                                                   "direction":  20.67
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T22:00+08:00",
+                                                   "speed":  3.56,
+                                                   "direction":  24.49
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-17T23:00+08:00",
+                                                   "speed":  4.01,
+                                                   "direction":  29.55
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T00:00+08:00",
+                                                   "speed":  3.5,
+                                                   "direction":  30.26
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T01:00+08:00",
+                                                   "speed":  3.67,
+                                                   "direction":  34.62
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T02:00+08:00",
+                                                   "speed":  3.98,
+                                                   "direction":  35.42
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T03:00+08:00",
+                                                   "speed":  4.04,
+                                                   "direction":  34.11
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T04:00+08:00",
+                                                   "speed":  4.36,
+                                                   "direction":  33.56
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T05:00+08:00",
+                                                   "speed":  4.51,
+                                                   "direction":  26.57
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T06:00+08:00",
+                                                   "speed":  3.98,
+                                                   "direction":  27.49
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T07:00+08:00",
+                                                   "speed":  4.32,
+                                                   "direction":  23.57
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T08:00+08:00",
+                                                   "speed":  4.86,
+                                                   "direction":  22.2
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T09:00+08:00",
+                                                   "speed":  6.6,
+                                                   "direction":  30.48
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T10:00+08:00",
+                                                   "speed":  7.3,
+                                                   "direction":  30.87
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T11:00+08:00",
+                                                   "speed":  6.89,
+                                                   "direction":  30.45
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T12:00+08:00",
+                                                   "speed":  7.34,
+                                                   "direction":  37.83
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T13:00+08:00",
+                                                   "speed":  8.64,
+                                                   "direction":  33.09
+                                               },
+                                               {
+                                                   "datetime":  "2026-12-18T14:00+08:00",
+                                                   "speed":  8.75,
+                                                   "direction":  40.83
+                                               }
+                                           ],
+                                  "humidity":  [
+                                                   {
+                                                       "datetime":  "2026-12-17T15:00+08:00",
+                                                       "value":  0.48
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T16:00+08:00",
+                                                       "value":  0.46
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T17:00+08:00",
+                                                       "value":  0.52
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T18:00+08:00",
+                                                       "value":  0.51
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T19:00+08:00",
+                                                       "value":  0.53
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T20:00+08:00",
+                                                       "value":  0.58
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T21:00+08:00",
+                                                       "value":  0.6
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T22:00+08:00",
+                                                       "value":  0.61
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T23:00+08:00",
+                                                       "value":  0.59
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T00:00+08:00",
+                                                       "value":  0.55
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T01:00+08:00",
+                                                       "value":  0.57
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T02:00+08:00",
+                                                       "value":  0.63
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T03:00+08:00",
+                                                       "value":  0.68
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T04:00+08:00",
+                                                       "value":  0.71
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T05:00+08:00",
+                                                       "value":  0.73
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T06:00+08:00",
+                                                       "value":  0.76
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T07:00+08:00",
+                                                       "value":  0.76
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T08:00+08:00",
+                                                       "value":  0.74
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T09:00+08:00",
+                                                       "value":  0.73
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T10:00+08:00",
+                                                       "value":  0.73
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T11:00+08:00",
+                                                       "value":  0.75
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T12:00+08:00",
+                                                       "value":  0.74
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T13:00+08:00",
+                                                       "value":  0.73
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T14:00+08:00",
+                                                       "value":  0.74
+                                                   }
+                                               ],
+                                  "cloudrate":  [
+                                                    {
+                                                        "datetime":  "2026-12-17T15:00+08:00",
+                                                        "value":  0.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T16:00+08:00",
+                                                        "value":  0.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T17:00+08:00",
+                                                        "value":  0.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T18:00+08:00",
+                                                        "value":  0.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T19:00+08:00",
+                                                        "value":  0.3
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T20:00+08:00",
+                                                        "value":  0.02
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T21:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T22:00+08:00",
+                                                        "value":  0.93
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-17T23:00+08:00",
+                                                        "value":  0.93
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T00:00+08:00",
+                                                        "value":  0.98
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T01:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T02:00+08:00",
+                                                        "value":  0.95
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T03:00+08:00",
+                                                        "value":  0.99
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T04:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T05:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T06:00+08:00",
+                                                        "value":  0.99
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T07:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T08:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T09:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T10:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T11:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T12:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T13:00+08:00",
+                                                        "value":  1.0
+                                                    },
+                                                    {
+                                                        "datetime":  "2026-12-18T14:00+08:00",
+                                                        "value":  1.0
+                                                    }
+                                                ],
+                                  "skycon":  [
+                                                 {
+                                                     "datetime":  "2026-12-17T15:00+08:00",
+                                                     "value":  "CLEAR_DAY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T16:00+08:00",
+                                                     "value":  "CLEAR_DAY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T17:00+08:00",
+                                                     "value":  "CLEAR_NIGHT"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T18:00+08:00",
+                                                     "value":  "CLEAR_NIGHT"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T19:00+08:00",
+                                                     "value":  "PARTLY_CLOUDY_NIGHT"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T20:00+08:00",
+                                                     "value":  "CLEAR_NIGHT"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T21:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T22:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-17T23:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T00:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T01:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T02:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T03:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T04:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T05:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T06:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T07:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T08:00+08:00",
+                                                     "value":  "LIGHT_RAIN"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T09:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T10:00+08:00",
+                                                     "value":  "CLOUDY"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T11:00+08:00",
+                                                     "value":  "LIGHT_RAIN"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T12:00+08:00",
+                                                     "value":  "LIGHT_RAIN"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T13:00+08:00",
+                                                     "value":  "MODERATE_RAIN"
+                                                 },
+                                                 {
+                                                     "datetime":  "2026-12-18T14:00+08:00",
+                                                     "value":  "LIGHT_RAIN"
+                                                 }
+                                             ],
+                                  "pressure":  [
+                                                   {
+                                                       "datetime":  "2026-12-17T15:00+08:00",
+                                                       "value":  102665.89
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T16:00+08:00",
+                                                       "value":  102697.125
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T17:00+08:00",
+                                                       "value":  102732.39
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T18:00+08:00",
+                                                       "value":  102792.45
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T19:00+08:00",
+                                                       "value":  102850.18
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T20:00+08:00",
+                                                       "value":  102865.81
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T21:00+08:00",
+                                                       "value":  102868.72
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T22:00+08:00",
+                                                       "value":  102896.94
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-17T23:00+08:00",
+                                                       "value":  102905.32
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T00:00+08:00",
+                                                       "value":  102874.945
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T01:00+08:00",
+                                                       "value":  102872.055
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T02:00+08:00",
+                                                       "value":  102806.44
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T03:00+08:00",
+                                                       "value":  102783.234
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T04:00+08:00",
+                                                       "value":  102762.35
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T05:00+08:00",
+                                                       "value":  102761.98
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T06:00+08:00",
+                                                       "value":  102827.305
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T07:00+08:00",
+                                                       "value":  102906.914
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T08:00+08:00",
+                                                       "value":  102968.95
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T09:00+08:00",
+                                                       "value":  103002.7
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T10:00+08:00",
+                                                       "value":  103010.81
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T11:00+08:00",
+                                                       "value":  102969.72
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T12:00+08:00",
+                                                       "value":  102868.35
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T13:00+08:00",
+                                                       "value":  102843.914
+                                                   },
+                                                   {
+                                                       "datetime":  "2026-12-18T14:00+08:00",
+                                                       "value":  102790.58
+                                                   }
+                                               ],
+                                  "visibility":  [
+                                                     {
+                                                         "datetime":  "2026-12-17T15:00+08:00",
+                                                         "value":  20.75
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T16:00+08:00",
+                                                         "value":  20.75
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T17:00+08:00",
+                                                         "value":  19.1
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T18:00+08:00",
+                                                         "value":  19.1
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T19:00+08:00",
+                                                         "value":  19.1
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T20:00+08:00",
+                                                         "value":  17.41
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T21:00+08:00",
+                                                         "value":  17.41
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T22:00+08:00",
+                                                         "value":  17.41
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-17T23:00+08:00",
+                                                         "value":  17.41
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T00:00+08:00",
+                                                         "value":  15.98
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T01:00+08:00",
+                                                         "value":  15.65
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T02:00+08:00",
+                                                         "value":  15.65
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T03:00+08:00",
+                                                         "value":  15.19
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T04:00+08:00",
+                                                         "value":  15.65
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T05:00+08:00",
+                                                         "value":  14.98
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T06:00+08:00",
+                                                         "value":  10.54
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T07:00+08:00",
+                                                         "value":  11.47
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T08:00+08:00",
+                                                         "value":  8.28
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T09:00+08:00",
+                                                         "value":  6.14
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T10:00+08:00",
+                                                         "value":  5.06
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T11:00+08:00",
+                                                         "value":  3.19
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T12:00+08:00",
+                                                         "value":  2.69
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T13:00+08:00",
+                                                         "value":  3.94
+                                                     },
+                                                     {
+                                                         "datetime":  "2026-12-18T14:00+08:00",
+                                                         "value":  6.21
+                                                     }
+                                                 ],
+                                  "dswrf":  [
+                                                {
+                                                    "datetime":  "2026-12-17T15:00+08:00",
+                                                    "value":  325.78125
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T16:00+08:00",
+                                                    "value":  141.42188
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T17:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T18:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T19:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T20:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T21:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T22:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-17T23:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T00:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T01:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T02:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T03:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T04:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T05:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T06:00+08:00",
+                                                    "value":  0.0
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T07:00+08:00",
+                                                    "value":  2.125
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T08:00+08:00",
+                                                    "value":  18.640625
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T09:00+08:00",
+                                                    "value":  25.703125
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T10:00+08:00",
+                                                    "value":  26.59375
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T11:00+08:00",
+                                                    "value":  20.703125
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T12:00+08:00",
+                                                    "value":  22.953125
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T13:00+08:00",
+                                                    "value":  21.6875
+                                                },
+                                                {
+                                                    "datetime":  "2026-12-18T14:00+08:00",
+                                                    "value":  13.1875
+                                                }
+                                            ],
+                                  "air_quality":  {
+                                                      "aqi":  [
+                                                                  {
+                                                                      "datetime":  "2026-12-17T15:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  68,
+                                                                                    "usa":  121
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T16:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  68,
+                                                                                    "usa":  121
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T17:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  66,
+                                                                                    "usa":  119
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T18:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  66,
+                                                                                    "usa":  119
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T19:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T20:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T21:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T22:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-17T23:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T00:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T01:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  64,
+                                                                                    "usa":  117
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T02:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  62,
+                                                                                    "usa":  114
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T03:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  58,
+                                                                                    "usa":  109
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T04:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  54,
+                                                                                    "usa":  104
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T05:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  52,
+                                                                                    "usa":  102
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T06:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  54,
+                                                                                    "usa":  104
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T07:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  54,
+                                                                                    "usa":  104
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T08:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  56,
+                                                                                    "usa":  107
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T09:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  58,
+                                                                                    "usa":  109
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T10:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  58,
+                                                                                    "usa":  109
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T11:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  60,
+                                                                                    "usa":  112
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T12:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  60,
+                                                                                    "usa":  112
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T13:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  62,
+                                                                                    "usa":  114
+                                                                                }
+                                                                  },
+                                                                  {
+                                                                      "datetime":  "2026-12-18T14:00+08:00",
+                                                                      "value":  {
+                                                                                    "chn":  60,
+                                                                                    "usa":  112
+                                                                                }
+                                                                  }
+                                                              ],
+                                                      "pm25":  [
+                                                                   {
+                                                                       "datetime":  "2026-12-17T15:00+08:00",
+                                                                       "value":  44
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T16:00+08:00",
+                                                                       "value":  44
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T17:00+08:00",
+                                                                       "value":  43
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T18:00+08:00",
+                                                                       "value":  43
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T19:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T20:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T21:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T22:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-17T23:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T00:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T01:00+08:00",
+                                                                       "value":  42
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T02:00+08:00",
+                                                                       "value":  41
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T03:00+08:00",
+                                                                       "value":  39
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T04:00+08:00",
+                                                                       "value":  37
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T05:00+08:00",
+                                                                       "value":  36
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T06:00+08:00",
+                                                                       "value":  37
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T07:00+08:00",
+                                                                       "value":  37
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T08:00+08:00",
+                                                                       "value":  38
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T09:00+08:00",
+                                                                       "value":  39
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T10:00+08:00",
+                                                                       "value":  39
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T11:00+08:00",
+                                                                       "value":  40
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T12:00+08:00",
+                                                                       "value":  40
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T13:00+08:00",
+                                                                       "value":  41
+                                                                   },
+                                                                   {
+                                                                       "datetime":  "2026-12-18T14:00+08:00",
+                                                                       "value":  40
+                                                                   }
+                                                               ]
+                                                  }
+                              },
+                   "daily":  {
+                                 "status":  "ok",
+                                 "astro":  [
+                                               {
+                                                   "date":  "2026-12-17T00:00+08:00",
+                                                   "sunrise":  {
+                                                                   "time":  "06:46"
+                                                               },
+                                                   "sunset":  {
+                                                                  "time":  "16:53"
+                                                              }
+                                               },
+                                               {
+                                                   "date":  "2026-12-18T00:00+08:00",
+                                                   "sunrise":  {
+                                                                   "time":  "06:46"
+                                                               },
+                                                   "sunset":  {
+                                                                  "time":  "16:54"
+                                                              }
+                                               },
+                                               {
+                                                   "date":  "2026-12-19T00:00+08:00",
+                                                   "sunrise":  {
+                                                                   "time":  "06:47"
+                                                               },
+                                                   "sunset":  {
+                                                                  "time":  "16:54"
+                                                              }
+                                               },
+                                               {
+                                                   "date":  "2026-12-20T00:00+08:00",
+                                                   "sunrise":  {
+                                                                   "time":  "06:47"
+                                                               },
+                                                   "sunset":  {
+                                                                  "time":  "16:55"
+                                                              }
+                                               },
+                                               {
+                                                   "date":  "2026-12-21T00:00+08:00",
+                                                   "sunrise":  {
+                                                                   "time":  "06:48"
+                                                               },
+                                                   "sunset":  {
+                                                                  "time":  "16:55"
+                                                              }
+                                               }
+                                           ],
+                                 "precipitation_08h_20h":  [
+                                                               {
+                                                                   "date":  "2026-12-17T00:00+08:00",
+                                                                   "max":  0.0,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0,
+                                                                   "probability":  0
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-18T00:00+08:00",
+                                                                   "max":  1.5046,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.4498,
+                                                                   "probability":  70
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-19T00:00+08:00",
+                                                                   "max":  3.0898,
+                                                                   "min":  0.0764,
+                                                                   "avg":  1.2757,
+                                                                   "probability":  70
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-20T00:00+08:00",
+                                                                   "max":  0.0,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0,
+                                                                   "probability":  0
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-21T00:00+08:00",
+                                                                   "max":  0.0,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0,
+                                                                   "probability":  0
+                                                               }
+                                                           ],
+                                 "precipitation_20h_32h":  [
+                                                               {
+                                                                   "date":  "2026-12-17T00:00+08:00",
+                                                                   "max":  0.0,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0,
+                                                                   "probability":  0
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-18T00:00+08:00",
+                                                                   "max":  3.1854,
+                                                                   "min":  0.0882,
+                                                                   "avg":  0.8201,
+                                                                   "probability":  70
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-19T00:00+08:00",
+                                                                   "max":  0.0575,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0048,
+                                                                   "probability":  0
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-20T00:00+08:00",
+                                                                   "max":  0.0,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0,
+                                                                   "probability":  0
+                                                               },
+                                                               {
+                                                                   "date":  "2026-12-21T00:00+08:00",
+                                                                   "max":  0.0,
+                                                                   "min":  0.0,
+                                                                   "avg":  0.0,
+                                                                   "probability":  0
+                                                               }
+                                                           ],
+                                 "precipitation":  [
+                                                       {
+                                                           "date":  "2026-12-17T00:00+08:00",
+                                                           "max":  0.0,
+                                                           "min":  0.0,
+                                                           "avg":  0.0,
+                                                           "probability":  0
+                                                       },
+                                                       {
+                                                           "date":  "2026-12-18T00:00+08:00",
+                                                           "max":  1.5046,
+                                                           "min":  0.0,
+                                                           "avg":  0.3092,
+                                                           "probability":  60
+                                                       },
+                                                       {
+                                                           "date":  "2026-12-19T00:00+08:00",
+                                                           "max":  3.1854,
+                                                           "min":  0.0,
+                                                           "avg":  0.966,
+                                                           "probability":  70
+                                                       },
+                                                       {
+                                                           "date":  "2026-12-20T00:00+08:00",
+                                                           "max":  0.0,
+                                                           "min":  0.0,
+                                                           "avg":  0.0,
+                                                           "probability":  0
+                                                       },
+                                                       {
+                                                           "date":  "2026-12-21T00:00+08:00",
+                                                           "max":  0.0,
+                                                           "min":  0.0,
+                                                           "avg":  0.0,
+                                                           "probability":  0
+                                                       }
+                                                   ],
+                                 "temperature":  [
+                                                     {
+                                                         "date":  "2026-12-17T00:00+08:00",
+                                                         "max":  7.58,
+                                                         "min":  1.47,
+                                                         "avg":  4.88
+                                                     },
+                                                     {
+                                                         "date":  "2026-12-18T00:00+08:00",
+                                                         "max":  8.68,
+                                                         "min":  3.01,
+                                                         "avg":  6.74
+                                                     },
+                                                     {
+                                                         "date":  "2026-12-19T00:00+08:00",
+                                                         "max":  7.9,
+                                                         "min":  5.02,
+                                                         "avg":  6.76
+                                                     },
+                                                     {
+                                                         "date":  "2026-12-20T00:00+08:00",
+                                                         "max":  6.06,
+                                                         "min":  3.66,
+                                                         "avg":  4.9
+                                                     },
+                                                     {
+                                                         "date":  "2026-12-21T00:00+08:00",
+                                                         "max":  6.11,
+                                                         "min":  -0.01,
+                                                         "avg":  3.15
+                                                     }
+                                                 ],
+                                 "temperature_08h_20h":  [
+                                                             {
+                                                                 "date":  "2026-12-17T00:00+08:00",
+                                                                 "max":  7.58,
+                                                                 "min":  1.47,
+                                                                 "avg":  5.15
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-18T00:00+08:00",
+                                                                 "max":  8.68,
+                                                                 "min":  5.74,
+                                                                 "avg":  7.93
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-19T00:00+08:00",
+                                                                 "max":  7.58,
+                                                                 "min":  5.89,
+                                                                 "avg":  6.77
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-20T00:00+08:00",
+                                                                 "max":  6.06,
+                                                                 "min":  4.3,
+                                                                 "avg":  5.29
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-21T00:00+08:00",
+                                                                 "max":  6.11,
+                                                                 "min":  0.7,
+                                                                 "avg":  4.3
+                                                             }
+                                                         ],
+                                 "temperature_20h_32h":  [
+                                                             {
+                                                                 "date":  "2026-12-17T00:00+08:00",
+                                                                 "max":  4.77,
+                                                                 "min":  3.01,
+                                                                 "avg":  3.81
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-18T00:00+08:00",
+                                                                 "max":  7.96,
+                                                                 "min":  7.55,
+                                                                 "avg":  7.8
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-19T00:00+08:00",
+                                                                 "max":  5.67,
+                                                                 "min":  4.33,
+                                                                 "avg":  4.88
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-20T00:00+08:00",
+                                                                 "max":  5.19,
+                                                                 "min":  -0.01,
+                                                                 "avg":  2.59
+                                                             },
+                                                             {
+                                                                 "date":  "2026-12-21T00:00+08:00",
+                                                                 "max":  3.9,
+                                                                 "min":  1.05,
+                                                                 "avg":  2.08
+                                                             }
+                                                         ],
+                                 "wind":  [
+                                              {
+                                                  "date":  "2026-12-17T00:00+08:00",
+                                                  "max":  {
+                                                              "speed":  6.67,
+                                                              "direction":  322.45
+                                                          },
+                                                  "min":  {
+                                                              "speed":  3.56,
+                                                              "direction":  24.49
+                                                          },
+                                                  "avg":  {
+                                                              "speed":  5.06,
+                                                              "direction":  328.57
+                                                          }
+                                              },
+                                              {
+                                                  "date":  "2026-12-18T00:00+08:00",
+                                                  "max":  {
+                                                              "speed":  10.08,
+                                                              "direction":  30.96
+                                                          },
+                                                  "min":  {
+                                                              "speed":  3.5,
+                                                              "direction":  30.26
+                                                          },
+                                                  "avg":  {
+                                                              "speed":  6.76,
+                                                              "direction":  32.57
+                                                          }
+                                              },
+                                              {
+                                                  "date":  "2026-12-19T00:00+08:00",
+                                                  "max":  {
+                                                              "speed":  14.57,
+                                                              "direction":  20.54
+                                                          },
+                                                  "min":  {
+                                                              "speed":  9.23,
+                                                              "direction":  26.67
+                                                          },
+                                                  "avg":  {
+                                                              "speed":  12.65,
+                                                              "direction":  19.42
+                                                          }
+                                              },
+                                              {
+                                                  "date":  "2026-12-20T00:00+08:00",
+                                                  "max":  {
+                                                              "speed":  12.43,
+                                                              "direction":  352.18
+                                                          },
+                                                  "min":  {
+                                                              "speed":  6.44,
+                                                              "direction":  323.64
+                                                          },
+                                                  "avg":  {
+                                                              "speed":  9.54,
+                                                              "direction":  334.59
+                                                          }
+                                              },
+                                              {
+                                                  "date":  "2026-12-21T00:00+08:00",
+                                                  "max":  {
+                                                              "speed":  6.95,
+                                                              "direction":  320.04
+                                                          },
+                                                  "min":  {
+                                                              "speed":  2.32,
+                                                              "direction":  97.13
+                                                          },
+                                                  "avg":  {
+                                                              "speed":  4.52,
+                                                              "direction":  337.59
+                                                          }
+                                              }
+                                          ],
+                                 "wind_08h_20h":  [
+                                                      {
+                                                          "date":  "2026-12-17T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  6.6,
+                                                                      "direction":  316.99
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  3.84,
+                                                                      "direction":  10.26
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  4.68,
+                                                                      "direction":  327.17
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-18T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  9.25,
+                                                                      "direction":  35.98
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  4.32,
+                                                                      "direction":  23.57
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  7.35,
+                                                                      "direction":  33.18
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-19T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  14.57,
+                                                                      "direction":  20.54
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  12.13,
+                                                                      "direction":  30.29
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  13.35,
+                                                                      "direction":  20.44
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-20T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  11.1,
+                                                                      "direction":  331.52
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  7.16,
+                                                                      "direction":  326.07
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  9.55,
+                                                                      "direction":  329.44
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-21T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  5.7,
+                                                                      "direction":  324.5
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  3.06,
+                                                                      "direction":  44.05
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  4.15,
+                                                                      "direction":  339.95
+                                                                  }
+                                                      }
+                                                  ],
+                                 "wind_20h_32h":  [
+                                                      {
+                                                          "date":  "2026-12-17T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  4.51,
+                                                                      "direction":  26.57
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  3.5,
+                                                                      "direction":  30.26
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  3.94,
+                                                                      "direction":  26.76
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-18T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  12.59,
+                                                                      "direction":  26.86
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  7.95,
+                                                                      "direction":  32.61
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  10.06,
+                                                                      "direction":  28.63
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-19T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  14.24,
+                                                                      "direction":  8.72
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  10.43,
+                                                                      "direction":  3.96
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  12.26,
+                                                                      "direction":  357.1
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-20T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  7.7,
+                                                                      "direction":  329.36
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  4.62,
+                                                                      "direction":  311.52
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  6.12,
+                                                                      "direction":  319.31
+                                                                  }
+                                                      },
+                                                      {
+                                                          "date":  "2026-12-21T00:00+08:00",
+                                                          "max":  {
+                                                                      "speed":  2.88,
+                                                                      "direction":  48.54
+                                                                  },
+                                                          "min":  {
+                                                                      "speed":  1.76,
+                                                                      "direction":  59.24
+                                                                  },
+                                                          "avg":  {
+                                                                      "speed":  2.33,
+                                                                      "direction":  62.12
+                                                                  }
+                                                      }
+                                                  ],
+                                 "humidity":  [
+                                                  {
+                                                      "date":  "2026-12-17T00:00+08:00",
+                                                      "max":  0.73,
+                                                      "min":  0.41,
+                                                      "avg":  0.54
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-18T00:00+08:00",
+                                                      "max":  0.79,
+                                                      "min":  0.55,
+                                                      "avg":  0.73
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-19T00:00+08:00",
+                                                      "max":  0.84,
+                                                      "min":  0.76,
+                                                      "avg":  0.8
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-20T00:00+08:00",
+                                                      "max":  0.85,
+                                                      "min":  0.67,
+                                                      "avg":  0.77
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-21T00:00+08:00",
+                                                      "max":  0.68,
+                                                      "min":  0.37,
+                                                      "avg":  0.51
+                                                  }
+                                              ],
+                                 "cloudrate":  [
+                                                   {
+                                                       "date":  "2026-12-17T00:00+08:00",
+                                                       "max":  1.0,
+                                                       "min":  0.0,
+                                                       "avg":  0.35
+                                                   },
+                                                   {
+                                                       "date":  "2026-12-18T00:00+08:00",
+                                                       "max":  1.0,
+                                                       "min":  0.95,
+                                                       "avg":  1.0
+                                                   },
+                                                   {
+                                                       "date":  "2026-12-19T00:00+08:00",
+                                                       "max":  1.0,
+                                                       "min":  1.0,
+                                                       "avg":  1.0
+                                                   },
+                                                   {
+                                                       "date":  "2026-12-20T00:00+08:00",
+                                                       "max":  1.0,
+                                                       "min":  0.93,
+                                                       "avg":  0.98
+                                                   },
+                                                   {
+                                                       "date":  "2026-12-21T00:00+08:00",
+                                                       "max":  0.89,
+                                                       "min":  0.0,
+                                                       "avg":  0.26
+                                                   }
+                                               ],
+                                 "pressure":  [
+                                                  {
+                                                      "date":  "2026-12-17T00:00+08:00",
+                                                      "max":  102955.67,
+                                                      "min":  102603.13,
+                                                      "avg":  102808.31
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-18T00:00+08:00",
+                                                      "max":  103010.81,
+                                                      "min":  102761.98,
+                                                      "avg":  102886.53
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-19T00:00+08:00",
+                                                      "max":  103010.49,
+                                                      "min":  102722.56,
+                                                      "avg":  102879.07
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-20T00:00+08:00",
+                                                      "max":  103164.73,
+                                                      "min":  102886.24,
+                                                      "avg":  103017.36
+                                                  },
+                                                  {
+                                                      "date":  "2026-12-21T00:00+08:00",
+                                                      "max":  103258.59,
+                                                      "min":  102892.13,
+                                                      "avg":  103066.02
+                                                  }
+                                              ],
+                                 "visibility":  [
+                                                    {
+                                                        "date":  "2026-12-17T00:00+08:00",
+                                                        "max":  20.76,
+                                                        "min":  11.02,
+                                                        "avg":  18.72
+                                                    },
+                                                    {
+                                                        "date":  "2026-12-18T00:00+08:00",
+                                                        "max":  15.98,
+                                                        "min":  2.69,
+                                                        "avg":  9.12
+                                                    },
+                                                    {
+                                                        "date":  "2026-12-19T00:00+08:00",
+                                                        "max":  12.65,
+                                                        "min":  1.85,
+                                                        "avg":  3.68
+                                                    },
+                                                    {
+                                                        "date":  "2026-12-20T00:00+08:00",
+                                                        "max":  20.67,
+                                                        "min":  3.24,
+                                                        "avg":  13.57
+                                                    },
+                                                    {
+                                                        "date":  "2026-12-21T00:00+08:00",
+                                                        "max":  24.69,
+                                                        "min":  14.24,
+                                                        "avg":  19.01
+                                                    }
+                                                ],
+                                 "dswrf":  [
+                                               {
+                                                   "date":  "2026-12-17T00:00+08:00",
+                                                   "max":  614.4,
+                                                   "min":  0.0,
+                                                   "avg":  51.9
+                                               },
+                                               {
+                                                   "date":  "2026-12-18T00:00+08:00",
+                                                   "max":  26.6,
+                                                   "min":  0.0,
+                                                   "avg":  7.0
+                                               },
+                                               {
+                                                   "date":  "2026-12-19T00:00+08:00",
+                                                   "max":  58.2,
+                                                   "min":  0.0,
+                                                   "avg":  12.1
+                                               },
+                                               {
+                                                   "date":  "2026-12-20T00:00+08:00",
+                                                   "max":  590.8,
+                                                   "min":  0.0,
+                                                   "avg":  103.6
+                                               },
+                                               {
+                                                   "date":  "2026-12-21T00:00+08:00",
+                                                   "max":  596.7,
+                                                   "min":  0.0,
+                                                   "avg":  131.5
+                                               }
+                                           ],
+                                 "air_quality":  {
+                                                     "aqi":  [
+                                                                 {
+                                                                     "date":  "2026-12-17T00:00+08:00",
+                                                                     "max":  {
+                                                                                 "chn":  86,
+                                                                                 "usa":  144
+                                                                             },
+                                                                     "avg":  {
+                                                                                 "chn":  65,
+                                                                                 "usa":  118
+                                                                             },
+                                                                     "min":  {
+                                                                                 "chn":  64,
+                                                                                 "usa":  117
+                                                                             }
+                                                                 },
+                                                                 {
+                                                                     "date":  "2026-12-18T00:00+08:00",
+                                                                     "max":  {
+                                                                                 "chn":  64,
+                                                                                 "usa":  117
+                                                                             },
+                                                                     "avg":  {
+                                                                                 "chn":  54,
+                                                                                 "usa":  103
+                                                                             },
+                                                                     "min":  {
+                                                                                 "chn":  36,
+                                                                                 "usa":  78
+                                                                             }
+                                                                 },
+                                                                 {
+                                                                     "date":  "2026-12-19T00:00+08:00",
+                                                                     "max":  {
+                                                                                 "chn":  36,
+                                                                                 "usa":  78
+                                                                             },
+                                                                     "avg":  {
+                                                                                 "chn":  28,
+                                                                                 "usa":  64
+                                                                             },
+                                                                     "min":  {
+                                                                                 "chn":  22,
+                                                                                 "usa":  54
+                                                                             }
+                                                                 },
+                                                                 {
+                                                                     "date":  "2026-12-20T00:00+08:00",
+                                                                     "max":  {
+                                                                                 "chn":  45,
+                                                                                 "usa":  76
+                                                                             },
+                                                                     "avg":  {
+                                                                                 "chn":  35,
+                                                                                 "usa":  61
+                                                                             },
+                                                                     "min":  {
+                                                                                 "chn":  24,
+                                                                                 "usa":  52
+                                                                             }
+                                                                 },
+                                                                 {
+                                                                     "date":  "2026-12-21T00:00+08:00",
+                                                                     "max":  {
+                                                                                 "chn":  53,
+                                                                                 "usa":  90
+                                                                             },
+                                                                     "avg":  {
+                                                                                 "chn":  50,
+                                                                                 "usa":  84
+                                                                             },
+                                                                     "min":  {
+                                                                                 "chn":  45,
+                                                                                 "usa":  76
+                                                                             }
+                                                                 }
+                                                             ],
+                                                     "pm25":  [
+                                                                  {
+                                                                      "date":  "2026-12-17T00:00+08:00",
+                                                                      "max":  53,
+                                                                      "avg":  42,
+                                                                      "min":  42
+                                                                  },
+                                                                  {
+                                                                      "date":  "2026-12-18T00:00+08:00",
+                                                                      "max":  42,
+                                                                      "avg":  36,
+                                                                      "min":  25
+                                                                  },
+                                                                  {
+                                                                      "date":  "2026-12-19T00:00+08:00",
+                                                                      "max":  25,
+                                                                      "avg":  18,
+                                                                      "min":  14
+                                                                  },
+                                                                  {
+                                                                      "date":  "2026-12-20T00:00+08:00",
+                                                                      "max":  24,
+                                                                      "avg":  17,
+                                                                      "min":  13
+                                                                  },
+                                                                  {
+                                                                      "date":  "2026-12-21T00:00+08:00",
+                                                                      "max":  31,
+                                                                      "avg":  27,
+                                                                      "min":  24
+                                                                  }
+                                                              ]
+                                                 },
+                                 "skycon":  [
+                                                {
+                                                    "date":  "2026-12-17T00:00+08:00",
+                                                    "value":  "PARTLY_CLOUDY_DAY"
+                                                },
+                                                {
+                                                    "date":  "2026-12-18T00:00+08:00",
+                                                    "value":  "LIGHT_RAIN"
+                                                },
+                                                {
+                                                    "date":  "2026-12-19T00:00+08:00",
+                                                    "value":  "MODERATE_RAIN"
+                                                },
+                                                {
+                                                    "date":  "2026-12-20T00:00+08:00",
+                                                    "value":  "CLOUDY"
+                                                },
+                                                {
+                                                    "date":  "2026-12-21T00:00+08:00",
+                                                    "value":  "PARTLY_CLOUDY_DAY"
+                                                }
+                                            ],
+                                 "skycon_08h_20h":  [
+                                                        {
+                                                            "date":  "2026-12-17T00:00+08:00",
+                                                            "value":  "CLEAR_DAY"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-18T00:00+08:00",
+                                                            "value":  "MODERATE_RAIN"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-19T00:00+08:00",
+                                                            "value":  "MODERATE_RAIN"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-20T00:00+08:00",
+                                                            "value":  "CLOUDY"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-21T00:00+08:00",
+                                                            "value":  "CLEAR_DAY"
+                                                        }
+                                                    ],
+                                 "skycon_20h_32h":  [
+                                                        {
+                                                            "date":  "2026-12-17T00:00+08:00",
+                                                            "value":  "CLOUDY"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-18T00:00+08:00",
+                                                            "value":  "MODERATE_RAIN"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-19T00:00+08:00",
+                                                            "value":  "CLOUDY"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-20T00:00+08:00",
+                                                            "value":  "PARTLY_CLOUDY_NIGHT"
+                                                        },
+                                                        {
+                                                            "date":  "2026-12-21T00:00+08:00",
+                                                            "value":  "PARTLY_CLOUDY_NIGHT"
+                                                        }
+                                                    ],
+                                 "life_index":  {
+                                                    "ultraviolet":  [
+                                                                        {
+                                                                            "date":  "2026-12-17T00:00+08:00",
+                                                                            "index":  "1",
+                                                                            "desc":  "最弱"
+                                                                        },
+                                                                        {
+                                                                            "date":  "2026-12-18T00:00+08:00",
+                                                                            "index":  "1",
+                                                                            "desc":  "最弱"
+                                                                        },
+                                                                        {
+                                                                            "date":  "2026-12-19T00:00+08:00",
+                                                                            "index":  "1",
+                                                                            "desc":  "最弱"
+                                                                        },
+                                                                        {
+                                                                            "date":  "2026-12-20T00:00+08:00",
+                                                                            "index":  "1",
+                                                                            "desc":  "最弱"
+                                                                        },
+                                                                        {
+                                                                            "date":  "2026-12-21T00:00+08:00",
+                                                                            "index":  "1",
+                                                                            "desc":  "最弱"
+                                                                        }
+                                                                    ],
+                                                    "carWashing":  [
+                                                                       {
+                                                                           "date":  "2026-12-17T00:00+08:00",
+                                                                           "index":  "3",
+                                                                           "desc":  "较不适宜"
+                                                                       },
+                                                                       {
+                                                                           "date":  "2026-12-18T00:00+08:00",
+                                                                           "index":  "3",
+                                                                           "desc":  "较不适宜"
+                                                                       },
+                                                                       {
+                                                                           "date":  "2026-12-19T00:00+08:00",
+                                                                           "index":  "3",
+                                                                           "desc":  "较不适宜"
+                                                                       },
+                                                                       {
+                                                                           "date":  "2026-12-20T00:00+08:00",
+                                                                           "index":  "1",
+                                                                           "desc":  "适宜"
+                                                                       },
+                                                                       {
+                                                                           "date":  "2026-12-21T00:00+08:00",
+                                                                           "index":  "1",
+                                                                           "desc":  "适宜"
+                                                                       }
+                                                                   ],
+                                                    "dressing":  [
+                                                                     {
+                                                                         "date":  "2026-12-17T00:00+08:00",
+                                                                         "index":  "7",
+                                                                         "desc":  "寒冷"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-18T00:00+08:00",
+                                                                         "index":  "6",
+                                                                         "desc":  "冷"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-19T00:00+08:00",
+                                                                         "index":  "6",
+                                                                         "desc":  "冷"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-20T00:00+08:00",
+                                                                         "index":  "7",
+                                                                         "desc":  "寒冷"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-21T00:00+08:00",
+                                                                         "index":  "7",
+                                                                         "desc":  "寒冷"
+                                                                     }
+                                                                 ],
+                                                    "comfort":  [
+                                                                    {
+                                                                        "date":  "2026-12-17T00:00+08:00",
+                                                                        "index":  "8",
+                                                                        "desc":  "很冷"
+                                                                    },
+                                                                    {
+                                                                        "date":  "2026-12-18T00:00+08:00",
+                                                                        "index":  "8",
+                                                                        "desc":  "很冷"
+                                                                    },
+                                                                    {
+                                                                        "date":  "2026-12-19T00:00+08:00",
+                                                                        "index":  "12",
+                                                                        "desc":  "湿冷"
+                                                                    },
+                                                                    {
+                                                                        "date":  "2026-12-20T00:00+08:00",
+                                                                        "index":  "12",
+                                                                        "desc":  "湿冷"
+                                                                    },
+                                                                    {
+                                                                        "date":  "2026-12-21T00:00+08:00",
+                                                                        "index":  "8",
+                                                                        "desc":  "很冷"
+                                                                    }
+                                                                ],
+                                                    "coldRisk":  [
+                                                                     {
+                                                                         "date":  "2026-12-17T00:00+08:00",
+                                                                         "index":  "3",
+                                                                         "desc":  "易发"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-18T00:00+08:00",
+                                                                         "index":  "3",
+                                                                         "desc":  "易发"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-19T00:00+08:00",
+                                                                         "index":  "3",
+                                                                         "desc":  "易发"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-20T00:00+08:00",
+                                                                         "index":  "3",
+                                                                         "desc":  "易发"
+                                                                     },
+                                                                     {
+                                                                         "date":  "2026-12-21T00:00+08:00",
+                                                                         "index":  "3",
+                                                                         "desc":  "易发"
+                                                                     }
+                                                                 ]
+                                                }
+                             },
+                   "primary":  0,
+                   "forecast_keypoint":  "多云，明天中午11点钟后转小雨"
+               }
+}

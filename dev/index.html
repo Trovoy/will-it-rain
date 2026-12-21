@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下雨吗 · 本地测试</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, "Microsoft YaHei UI", sans-serif; }
+  body { margin: 0; background: #E9ECF2; color: #1d2433; }
+  header { position: sticky; top: 0; z-index: 5; background: #F7F8FB; border-bottom: 1px solid #DDE1EA; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }
+  header b { font-size: 14px; margin-right: 6px; }
+  header label { display: flex; gap: 6px; align-items: center; }
+  header select, header button { font: inherit; padding: 3px 6px; }
+  #status { margin-left: auto; color: #6b7487; }
+  #status.err { color: #c0392b; }
+  main { padding: 20px 16px 40px; }
+  .group { margin-bottom: 26px; }
+  .group h3 { margin: 0 0 10px; font-size: 13px; font-weight: 500; color: #56607A; }
+  .grid { display: flex; flex-wrap: wrap; gap: 22px 20px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cap { font-size: 12px; color: #56607A; max-width: 340px; text-align: center; }
+  .stage { padding: 14px; border-radius: 18px; }
+  .stage.light { background: linear-gradient(160deg, #cfd9e8, #e8ecf3); }
+  .stage.dark { background: linear-gradient(160deg, #10131a, #22273a); }
+  .err-box { white-space: pre-wrap; font: 12px/1.5 ui-monospace, Consolas, monospace; color: #c0392b; background: #fff; border: 1px solid #f0c2bd; border-radius: 8px; padding: 10px; max-width: 520px; }
+  /* 小组件 */
+  .w { box-sizing: border-box; overflow: hidden; display: flex; position: relative; transform-origin: top left; }
+  .stack { display: flex; min-width: 0; min-height: 0; }
+  .stack.h { flex-direction: row; }
+  .stack.v { flex-direction: column; }
+  .sp { flex-shrink: 0; }
+  .t { line-height: normal; min-width: 0; flex-shrink: 1; }
+  .t.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t.cut { box-shadow: inset 0 -2px 0 rgba(255, 60, 60, .7); }
+  .img { flex-shrink: 0; }
+  .show-tap .tap { outline: 1.5px dashed rgba(255, 80, 80, .9); outline-offset: 2px; }
+  .zoom2 .w { zoom: 2; }
+</style>
+</head>
+<body>
+<header>
+  <b>下雨吗 · 本地测试</b>
+  <label>尺寸 <select id="size"><option value="small">小号</option><option value="medium">中号</option><option value="large">大号</option></select></label>
+  <label>外观 <select id="mode"><option value="both">浅色 + 深色</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+  <label>时间 <select id="night"><option value="">按现在</option><option value="day">白天</option><option value="night">夜里</option></select></label>
+  <label>语言 <select id="lang"><option value="zh">中文</option><option value="en">English</option></select></label>
+  <label>屏幕 <select id="device"><option value="393">393（iPhone 15/16）</option><option value="402">402（iPhone 16 Pro / 17，按真机截图量）</option><option value="430">430（Pro Max / Plus）</option><option value="375">375（mini / X）</option></select></label>
+  <label>时间制 <select id="clock"><option value="24">24 小时</option><option value="12">12 小时</option></select></label>
+  <label>地名 <input id="place" size="12" placeholder="留空显示“地点”"></label>
+  <label><input type="checkbox" id="tap"> 显示可点区域</label>
+  <label><input type="checkbox" id="zoom"> 放大 2 倍</label>
+  <label title="插画透出来多少：对应脚本开头的 art.cover（cover = 1 − 这个百分比）">插画深浅 <input type="range" id="art" min="0" max="50" step="1" style="width:120px;vertical-align:middle"> <span id="artVal"></span></label>
+  <button id="reload">重新加载脚本</button>
+  <button id="audit">体检</button>
+  <span id="status">加载中…</span>
+</header>
+<main id="out"></main>
+<script src="/shim.js"></script>
+<script src="/audit.js"></script>
+<script>
+const S = window.ScriptableShim
+const SIZES = {
+  393: { small: [158, 158], medium: [338, 158], large: [338, 354] },
+  430: { small: [170, 170], medium: [364, 170], large: [364, 382] },
+  375: { small: [155, 155], medium: [329, 155], large: [329, 345] },
+  402: { small: [164, 164], medium: [350, 164], large: [350, 366] }, // 从真机截图量出来的：小号约 164pt
+}
+const $ = (id) => document.getElementById(id)
+const state = { src: "", fonts: [] }
+const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
+
+// 脚本里写的 art.cover（插画上面那层渐变的不透明度，支持数字或 { light, dark }）
+const ART_RE = /art: \{ cover: (?:([\d.]+)|\{ light: ([\d.]+), dark: ([\d.]+) \}) \}/
+const coverIn = (src) => { const m = src.match(ART_RE); return m ? +(m[1] || m[2]) : null }
+function showArt() {
+  const pct = +$("art").value, cover = (1 - pct / 100).toFixed(2), src = coverIn(state.src)
+  $("artVal").textContent = `${pct}% · cover ${cover}` + (src != null && Math.abs(src - cover) > 0.001 ? `（脚本里是 ${src}）` : "")
+}
+
+// 把脚本里的 DEMO / DEMO_NIGHT 换成从外面传进去的值，再把演示表交出来
+function patch(src) {
+  // 滑条：把 art.cover 换成滑条上的值（深色自动比浅色高 0.14）
+  if (coverIn(src) != null) {
+    const cL = +(1 - $("art").value / 100).toFixed(2)
+    const cD = Math.min(0.95, +(cL + 0.14).toFixed(2))
+    src = src.replace(ART_RE, `art: { cover: { light: ${cL}, dark: ${cD} } }`)
+  }
+  const marks = ["let DEMO = null", "let DEMO_NIGHT = null", 'let DEMO_PLACE = ""']
+  for (const m of marks) if (!src.includes(m)) throw new Error(`脚本里找不到「${m}」，测试页没法注入演示数据`)
+  return src.replace(marks[0], "let DEMO = __H.demo").replace(marks[1], "let DEMO_NIGHT = __H.night").replace(marks[2], "let DEMO_PLACE = __H.place") + "\n;__H.demos = DEMOS\n"
+}
+
+// 跑一次脚本，拿到它交给 Script.setWidget 的小组件
+async function runScript(code, { demo, night, lang, family, device }) {
+  const H = { demo, night, place: $("place").value.trim(), demos: null, widget: null }
+  const files = { "/docs/caiyun-rain-settings.json": JSON.stringify({ lang, provider: "qweather", places: [] }) }
+  const env = {
+    ListWidget: S.ListWidget, Color: S.Color, Font: S.Font, LinearGradient: S.LinearGradient, SFSymbol: S.SFSymbol,
+    DateFormatter: class { useNoDateStyle() {} useShortTimeStyle() {} string(d) { const h = d.getHours(); return $("clock").value === "12" ? `${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}` : `${h}:00` } },
+    Path: S.Path, DrawContext: S.DrawContext, Size: S.Size, Point: S.Point, Rect: S.Rect,
+    Device: { screenSize: () => new S.Size(device, 852), systemVersion: () => "18.2", language: () => lang, isUsingDarkAppearance: () => false },
+    Keychain: { contains: () => false, get: () => "", set() {}, remove() {} },
+    FileManager: { local: () => ({ documentsDirectory: () => "/docs", joinPath: (a, b) => a + "/" + b, fileExists: (p) => p in files, readString: (p) => files[p], writeString: (p, s) => { files[p] = s }, remove: (p) => { delete files[p] } }) },
+    Location: { current: async () => { throw new Error("测试页不定位") }, setAccuracyToKilometer() {}, setAccuracyToHundredMeters() {}, reverseGeocode: async () => [] },
+    Request: class { constructor(u) { this.url = u } async loadJSON() { throw new Error("测试页不联网：" + this.url) } },
+    Alert: class { addAction() {} addCancelAction() {} addTextField() {} async presentSheet() { return -1 } async presentAlert() { return -1 } async present() { return -1 } },
+    Timer: { schedule: (ms, rep, cb) => { const t = setTimeout(cb, ms); return { invalidate: () => clearTimeout(t) } } },
+    Script: { setWidget: (w) => { H.widget = w }, complete() {}, name: () => "下雨吗" },
+    config: { runsInApp: false, runsInWidget: true, widgetFamily: family },
+    args: { widgetParameter: null, widgetAction: null, queryParameters: {} },
+    __H: H,
+  }
+  const fn = new AsyncFunction(...Object.keys(env), code)
+  await fn(...Object.values(env))
+  return H
+}
+
+async function loadSource() {
+  const res = await fetch("/script?t=" + Date.now())
+  state.src = await res.text()
+  // 网址里没记滑条位置时，用脚本里的值
+  if (!new URLSearchParams(location.hash.slice(1)).has("art")) { const c = coverIn(state.src); if (c != null) $("art").value = Math.round((1 - c) * 100) }
+  showArt()
+  state.fonts = await (await fetch("/fonts.json")).json()
+  installFonts()
+}
+
+function installFonts() {
+  let css = ""
+  for (const f of state.fonts) css += `@font-face { font-family: "${f.replace(/\.(ttf|otf|woff2?)$/i, "")}"; src: url("/fonts/${encodeURIComponent(f)}"); font-weight: 100 900; font-synthesis: none; ascent-override: 92.8%; descent-override: 25.6%; line-gap-override: 0%; }\n`
+  let tag = document.getElementById("fontfaces")
+  if (!tag) { tag = document.createElement("style"); tag.id = "fontfaces"; document.head.appendChild(tag) }
+  tag.textContent = css
+}
+
+async function draw() {
+  const out = $("out")
+  const status = $("status")
+  status.className = ""
+  const size = $("size").value, device = +$("device").value, lang = $("lang").value
+  const night = $("night").value === "night" ? true : $("night").value === "day" ? false : null
+  const modes = $("mode").value === "both" ? ["light", "dark"] : [$("mode").value]
+  const [w, h] = SIZES[device][size]
+  let code
+  try { code = patch(state.src) } catch (e) { status.textContent = e.message; status.className = "err"; return }
+  const first = await runScript(code, { demo: "clear", night, lang, family: size, device }).catch((e) => ({ error: e }))
+  if (first.error) { out.innerHTML = ""; const b = document.createElement("div"); b.className = "err-box"; b.textContent = first.error.stack || first.error; out.appendChild(b); status.textContent = "脚本出错"; status.className = "err"; return }
+  const demos = first.demos || {}
+  const frag = document.createDocumentFragment()
+  for (const mode of modes) {
+    const group = document.createElement("div")
+    group.className = "group"
+    group.innerHTML = `<h3>${mode === "dark" ? "深色模式" : "浅色模式"} · ${{ small: "小号", medium: "中号", large: "大号" }[size]} ${w}×${h}</h3>`
+    const grid = document.createElement("div")
+    grid.className = "grid" + ($("zoom").checked ? " zoom2" : "")
+    for (const key of Object.keys(demos)) {
+      const cell = document.createElement("div")
+      cell.className = "cell"
+      const stage = document.createElement("div")
+      stage.className = "stage " + mode
+      try {
+        const r = await runScript(code, { demo: key, night, lang, family: size, device })
+        stage.appendChild(S.render(r.widget, { width: w, height: h, mode, showTap: $("tap").checked, radius: size === "small" ? 22 : 24 }))
+      } catch (e) {
+        const b = document.createElement("div"); b.className = "err-box"; b.textContent = e.stack || e; stage.appendChild(b)
+      }
+      const cap = document.createElement("div")
+      cap.className = "cap"
+      cap.textContent = demos[key].label
+      cell.append(stage, cap)
+      grid.appendChild(cell)
+    }
+    group.appendChild(grid)
+    frag.appendChild(group)
+  }
+  out.innerHTML = ""
+  out.appendChild(frag)
+  await document.fonts.ready
+  S.fitText(out)
+  const want = ["LXGW975YuanSC-700W", "LXGW975YuanSC-500W"]
+  const have = want.filter((n) => state.fonts.some((f) => f.startsWith(n)))
+  const missing = [...S.MISSING]
+  status.textContent = `${new Date().toLocaleTimeString()} 已更新 · 字体：${have.length === 2 ? "霞鹜 975 圆体" : "没找到圆体，用系统字体代替（见 dev/fonts/说明.txt）"}` + (missing.length ? ` · 没有示意图的图标：${missing.join(", ")}` : "")
+}
+
+// 选项记在网址 # 后面，刷新页面也不丢
+const CTRL = ["size", "mode", "night", "lang", "device", "clock", "place", "tap", "zoom", "art"]
+const saved = new URLSearchParams(location.hash.slice(1))
+for (const id of CTRL) if (saved.has(id)) { const el = $(id); if (el.type === "checkbox") el.checked = saved.get(id) === "1"; else el.value = saved.get(id) }
+function remember() {
+  const q = new URLSearchParams()
+  for (const id of CTRL) { const el = $(id); q.set(id, el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value) }
+  history.replaceState(null, "", "#" + q)
+}
+for (const id of CTRL) $(id).addEventListener("change", () => { remember(); draw() })
+let typing
+$("place").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { remember(); draw() }, 300) })
+// 拖滑条时边拖边重画（停一下才画，免得卡）
+let sliding
+$("art").addEventListener("input", () => { showArt(); clearTimeout(sliding); sliding = setTimeout(() => { remember(); draw() }, 120) })
+$("reload").addEventListener("click", async () => { await loadSource(); draw() })
+
+// 脚本文件一保存就自动刷新
+const es = new EventSource("/events")
+es.addEventListener("change", async () => { await loadSource(); draw() })
+es.addEventListener("reload", () => location.reload())
+
+loadSource().then(draw).catch((e) => { $("status").textContent = "加载失败：" + e.message; $("status").className = "err" })
+</script>
+</body>
+</html>

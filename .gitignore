@@ -1,0 +1,28 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local AI / agent / personal workspace files
+.claude/
+.agents/
+handoff/
+AGENTS.md
+CLAUDE.md
+
+# Cloudflare Worker local config & build artifacts (use wrangler.toml.example as template)
+worker/wrangler.toml
+worker/.wrangler/
+worker/node_modules/
+worker/.dev.vars
+
+# Large local font files (see dev/fonts/说明.txt for download link)
+dev/fonts/*.ttf
+dev/fonts/*.otf
+dev/fonts/*.woff2
+
+# Logs & temporary archives
+*.log
+*.zip

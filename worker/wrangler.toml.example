@@ -1,0 +1,32 @@
+name = "rain-push-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Cloudflare 免费版支持最多 5 个 Cron 触发器；取消下面两行注释即可每 10 分钟自动检测
+# 若免费版 Cron 配额已满，也可用 cron-job.org 等外部定时服务调用 /check?secret=<ADMIN_SECRET>
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+# 数据源：qweather（和风，推荐）或 caiyun（彩云）
+PROVIDER = "qweather"
+# 地点显示名与经纬度（GCJ-02 坐标，示例为上海人民广场）
+PLACE_NAME = "上海市"
+LNG = "121.4737"
+LAT = "31.2304"
+# 多少分钟内要下雨就推送；免打扰时段（北京时间 0-23）；同一场雨冷却小时数
+LEAD_MINUTES = "30"
+QUIET_FROM = "23"
+QUIET_TO = "7"
+COOLDOWN_HOURS = "3"
+# Scripting 远程推送服务地址
+PUSH_BASE_URL = "https://push.scripting.fun"
+# 远程启动灵动岛的路径（若 Scripting 文档更新了路径可在此覆写）
+REMOTE_START_PATH = "/v1/remote-updates/live-activities/start"
+
+# 可选（强烈推荐）：绑定 KV 用于记录冷却时间，防止同一场雨每 10 分钟重复推送
+# 创建命令：npx wrangler kv namespace create RAIN_KV
+# 然后取消下面三行注释并填入返回的 id
+# [[kv_namespaces]]
+# binding = "RAIN_KV"
+# id = "YOUR_KV_NAMESPACE_ID"

@@ -1,0 +1,15 @@
+{
+  "name": "下雨吗",
+  "localizedNames": {
+    "zh": "下雨吗？",
+    "en": "Will It Rain?"
+  },
+  "version": "1.0.0",
+  "icon": "umbrella.fill",
+  "color": "#2F7BEA",
+  "description": "极简未来几小时降雨预报小组件，支持彩云/和风双数据源、桌面原地切地点/刷新、原生设置页与灵动岛降雨倒计时。",
+  "localizedDescriptions": {
+    "zh": "只看未来几个小时下不下雨：彩云/和风双数据源、桌面交互刷新与切换地点、原生 SwiftUI 设置页、灵动岛降雨倒计时。",
+    "en": "Minimalist rain forecast widget for the next few hours with interactive actions, native settings, and Live Activity countdown."
+  }
+}

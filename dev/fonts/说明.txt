@@ -1,0 +1,10 @@
+把霞鹜 975 圆体的字体文件放进这个文件夹，测试页就会用和手机上一样的字体。
+
+文件名要和脚本里的 PostScript 名称一致：
+  LXGW975YuanSC-700W.ttf   （粗体，大字用）
+  LXGW975YuanSC-500W.ttf   （常规，其他字用）
+
+下载：https://github.com/lxgw/975Yuan/releases
+（就是你在 Fontcase 里装的那套字体。.otf / .woff2 也可以，文件名前缀对上就行。）
+
+没有字体文件时，测试页会用系统字体代替，字宽和行高会和手机上有些差别。
