@@ -49,10 +49,6 @@ function SettingsApp() {
   }
 
   const refreshLive = async (force = true) => {
-    if (!hasCredentials(st)) {
-      setStatusMsg("请先在下方填写数据源密钥")
-      return
-    }
     setBusy(true)
     setStatusMsg("正在获取最新天气…")
     try {
@@ -68,7 +64,7 @@ function SettingsApp() {
   }
 
   useEffect(() => {
-    if (hasCredentials(st) && !livePayload) {
+    if (!livePayload) {
       refreshLive(false)
     }
   }, [])
@@ -406,14 +402,21 @@ function SettingsApp() {
         </Section>
 
         {/* 6. 数据源与密钥 */}
-        <Section header={<Text>数据源与密钥</Text>}>
+        <Section
+          header={<Text>数据源与密钥</Text>}
+          footer={<Text>定位或所选地点位于中国大陆以外时，会自动无感切换为 Apple 天气（无需密钥）；未填密钥时也会自动使用 Apple 天气兜底。</Text>}
+        >
           <Picker
             title="数据源"
             value={st.provider}
-            onChanged={(v: string) => update({ provider: v as Provider })}
+            onChanged={(v: string) => {
+              update({ provider: v as Provider })
+              Widget.reloadAll()
+            }}
           >
             <Text tag="qweather">和风天气（国内分钟级，月免 5 万次）</Text>
             <Text tag="caiyun">彩云天气（有附近雨区距离）</Text>
+            <Text tag="apple">Apple 天气（零配置 / 全球通用）</Text>
           </Picker>
           {st.provider === "qweather" ? (
             <>
@@ -428,14 +431,18 @@ function SettingsApp() {
                 onChanged={(v) => update({ qweatherKey: v })}
               />
             </>
-          ) : (
+          ) : st.provider === "caiyun" ? (
             <SecureField
               title="彩云 API Token"
               value={st.caiyunToken}
               onChanged={(v) => update({ caiyunToken: v })}
             />
+          ) : (
+            <Text font={12} foregroundStyle="secondaryLabel">
+              使用系统内置 Apple 天气，无需配置 API Key。
+            </Text>
           )}
-          <Button title="检测密钥并保存" action={handleTestKey} />
+          <Button title={st.provider === "apple" ? "测试 Apple 天气连接" : "检测密钥并保存"} action={handleTestKey} />
         </Section>
       </Form>
     </NavigationStack>

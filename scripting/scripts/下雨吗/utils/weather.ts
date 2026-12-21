@@ -18,6 +18,7 @@ const CAIYUN_API = "https://api.caiyunapp.com/v2.6"
 const REFRESH_PLAN: Record<Provider, { urgent: number; normal: number; calm: number; night: number }> = {
   qweather: { urgent: 5, normal: 15, calm: 30, night: 60 },
   caiyun: { urgent: 15, normal: 30, calm: 60, night: 90 },
+  apple: { urgent: 15, normal: 30, calm: 60, night: 90 },
 }
 
 const NOTIFY_CFG = { leadMinutes: 30, cooldownHours: 3, quietFrom: 23, quietTo: 7 }
@@ -114,7 +115,12 @@ export function resolveLocation(st: Settings, lang: Lang, widgetParam?: string |
   return { key: "gps", name: "", gps: true }
 }
 
-async function reverseGeocodeName(lat: number, lng: number, lang: Lang, level?: "city" | "district"): Promise<string> {
+interface GeoInfo {
+  name: string
+  countryCode: string
+}
+
+async function reverseGeocodeInfo(lat: number, lng: number, lang: Lang, level?: "city" | "district"): Promise<GeoInfo> {
   try {
     const place = await Location.reverseGeocode({
       latitude: lat,
@@ -122,11 +128,124 @@ async function reverseGeocodeName(lat: number, lng: number, lang: Lang, level?: 
       locale: lang === "en" ? "en_US" : "zh_CN",
     })
     const p = Array.isArray(place) ? place[0] : place
-    if (!p) return ""
-    if (level === "city") return p.locality || p.subAdministrativeArea || p.administrativeArea || p.subLocality || ""
-    return p.subLocality || p.locality || p.name || ""
+    if (!p) return { name: "", countryCode: "" }
+    const name =
+      level === "city"
+        ? p.locality || p.subAdministrativeArea || p.administrativeArea || p.subLocality || ""
+        : p.subLocality || p.locality || p.name || ""
+    return { name, countryCode: String(p.isoCountryCode || "").toUpperCase() }
   } catch {
-    return ""
+    return { name: "", countryCode: "" }
+  }
+}
+
+/** 判断坐标是否位于中国大陆以外（优先用系统反查的 isoCountryCode，兜底用经纬度范围） */
+function isOutsideChinaMainland(lng: number, lat: number, countryCode?: string): boolean {
+  if (countryCode) return countryCode !== "CN"
+  return lng < 73.5 || lng > 135.1 || lat < 18.1 || lat > 53.6
+}
+
+function toCelsius(u?: UnitTemperature): number {
+  if (!u || typeof u.value !== "number") return 0
+  const sym = String(u.symbol || "")
+  if (sym.includes("F")) return ((u.value - 32) * 5) / 9
+  if (sym.includes("K")) return u.value - 273.15
+  return u.value
+}
+
+function toMm(u?: UnitLength): number {
+  if (!u || typeof u.value !== "number") return 0
+  const sym = String(u.symbol || "").toLowerCase()
+  if (sym.includes("in")) return u.value * 25.4
+  if (sym.includes("cm")) return u.value * 10
+  if (sym === "m") return u.value * 1000
+  return u.value
+}
+
+function toMmPerHour(u?: UnitSpeed): number {
+  if (!u || typeof u.value !== "number") return 0
+  const sym = String(u.symbol || "").toLowerCase()
+  if (sym.includes("mm")) return u.value
+  if (sym.includes("in")) return u.value * 25.4
+  if (sym.includes("cm")) return u.value * 10
+  if (sym.includes("km")) return u.value * 1e6
+  return u.value
+}
+
+function appleSkycon(condition: string, daylight: boolean): string {
+  const c = String(condition || "")
+  if (c === "clear" || c === "mostlyClear") return daylight ? "CLEAR_DAY" : "CLEAR_NIGHT"
+  if (c === "partlyCloudy" || c === "mostlyCloudy") return daylight ? "PARTLY_CLOUDY_DAY" : "PARTLY_CLOUDY_NIGHT"
+  if (c === "cloudy") return "CLOUDY"
+  if (c === "drizzle" || c === "sunShowers") return "LIGHT_RAIN"
+  if (c === "rain") return "MODERATE_RAIN"
+  if (c === "heavyRain") return "HEAVY_RAIN"
+  if (/thunderstorm|storm|hurricane/i.test(c)) return "STORM_RAIN"
+  if (c === "heavySnow" || c === "blizzard" || c === "blowingSnow") return "HEAVY_SNOW"
+  if (c === "snow") return "MODERATE_SNOW"
+  if (/snow|flurr|sleet|freezing|wintry|hail/i.test(c)) return "LIGHT_SNOW"
+  if (c === "haze" || c === "smoky") return "MODERATE_HAZE"
+  if (c === "foggy") return "FOG"
+  if (c === "blowingDust") return "DUST"
+  if (c === "breezy" || c === "windy") return "WIND"
+  return "CLOUDY"
+}
+
+function appleTs(ts?: number): Date | null {
+  if (typeof ts !== "number" || isNaN(ts)) return null
+  return new Date(ts < 1e12 ? ts * 1000 : ts)
+}
+
+async function fetchAppleWeather(loc: { lng: number; lat: number }, timeoutMs: number) {
+  const pt = { latitude: loc.lat, longitude: loc.lng }
+  const [cur, hourly, daily] = await withTimeout(
+    Promise.all([
+      Weather.requestCurrent(pt),
+      Weather.requestHourlyForecast(pt),
+      Weather.requestDailyForecast(pt).catch(() => null),
+    ]),
+    timeoutMs,
+    "Apple 天气超时"
+  )
+
+  const hrs = (hourly?.forecast || []).slice(0, 24)
+  const at = hrs.map((h) => localIso(appleTs(h.date) || new Date()))
+  const d0 = daily?.forecast?.[0]
+  const sr = appleTs(d0?.sun?.sunrise)
+  const ss = appleTs(d0?.sun?.sunset)
+  const astro =
+    sr && ss
+      ? { astro: [{ sunrise: { time: localIso(sr).slice(11, 16) }, sunset: { time: localIso(ss).slice(11, 16) } }] }
+      : {}
+
+  const curSky = appleSkycon(cur.condition, cur.isDaylight)
+  const snowHint =
+    /SNOW/.test(curSky) || hrs.slice(0, 6).some((h) => /snow|flurr|sleet|blizzard/i.test(String(h.condition || "")))
+
+  const result: WeatherResult = {
+    realtime: {
+      temperature: toCelsius(cur.temperature),
+      skycon: curSky,
+      precipitation: { local: { status: "ok", intensity: toMmPerHour(cur.precipitationIntensity) } },
+    },
+    hourly: {
+      precipitation: hrs.map((h, i) => ({
+        datetime: at[i],
+        value: toMm(h.precipitationAmount),
+        probability: Math.round((h.precipitationChance || 0) <= 1 ? (h.precipitationChance || 0) * 100 : h.precipitationChance || 0),
+      })),
+      skycon: hrs.map((h, i) => ({ datetime: at[i], value: appleSkycon(h.condition, h.isDaylight) })),
+      temperature: hrs.map((h, i) => ({ datetime: at[i], value: toCelsius(h.temperature) })),
+    },
+    daily: astro,
+    alert: { content: [] },
+    snowHint,
+  }
+
+  return {
+    status: "ok",
+    server_time: Math.floor(Date.now() / 1000),
+    result,
   }
 }
 
@@ -327,13 +446,14 @@ export async function loadWeather(options?: {
 }): Promise<WeatherPayload> {
   const st = loadSettings()
   const lang = resolveLang(st)
-  if (!hasCredentials(st)) throw new Error(UI_TEXT[lang].noToken)
 
   const loc = resolveLocation(st, lang, options?.widgetParam)
-  const cacheKey = `${st.provider}|${loc.key}|${lang}`
+  // 没填和风/彩云密钥时自动降级用 Apple 天气（零配置开箱即用）
+  const baseProvider: Provider = hasCredentials(st) ? st.provider : "apple"
+  const cacheKey = `${baseProvider}|${loc.key}|${lang}`
   const cache = readCache(cacheKey)
   const age = cache?.fetchedAt ? Date.now() - cache.fetchedAt : Infinity
-  const every = cache?.every || REFRESH_PLAN[st.provider].normal
+  const every = cache?.every || REFRESH_PLAN[baseProvider].normal
 
   if (age < (options?.force ? 3 : every * 60 - 60) * 1000 && cache) {
     return { ...cache, name: loc.name || cache.name }
@@ -346,7 +466,6 @@ export async function loadWeather(options?: {
     const lastGps = readLastGps()
     const gpsAge = lastGps ? Date.now() - lastGps.ts : Infinity
     if (!options?.force && lastGps && gpsAge < GPS_REUSE_MS) {
-      // 15 分钟内后台刷新直接复用上次坐标，省电且大幅降低小组件定位超时率
       loc.lng = lastGps.lng
       loc.lat = lastGps.lat
       loc.geoLng = lastGps.geoLng
@@ -382,19 +501,29 @@ export async function loadWeather(options?: {
 
   try {
     const coord = { lng: loc.lng!, lat: loc.lat! }
+    const wgsCoord = { lng: loc.geoLng ?? coord.lng, lat: loc.geoLat ?? coord.lat }
+    // 先快速反查一次地区与国家码（上限 2 秒），用于识别境外并自动切换 Apple 天气
+    const geoInfo = await withTimeout(
+      reverseGeocodeInfo(wgsCoord.lat, wgsCoord.lng, lang, loc.level),
+      Math.min(remain(), 2000),
+      ""
+    ).catch(() => ({ name: "", countryCode: "" }))
+
+    const overseas = isOutsideChinaMainland(wgsCoord.lng, wgsCoord.lat, geoInfo.countryCode)
+    const activeProvider: Provider = overseas ? "apple" : baseProvider
+
     const data =
-      st.provider === "qweather"
-        ? await fetchQWeather(coord, st, lang, cache, remain())
-        : await fetchCaiyun(coord, st.caiyunToken.trim(), lang, remain())
+      activeProvider === "apple"
+        ? await fetchAppleWeather(wgsCoord, remain())
+        : activeProvider === "qweather"
+          ? await fetchQWeather(coord, st, lang, cache, remain())
+          : await fetchCaiyun(coord, st.caiyunToken.trim(), lang, remain())
+
     const adcodes = data.result?.alert?.adcodes
     const caiyunName = Array.isArray(adcodes) && adcodes.length ? adcodes[adcodes.length - 1].name : ""
-    const geo = () =>
-      withTimeout(reverseGeocodeName(loc.geoLat ?? coord.lat, loc.geoLng ?? coord.lng, lang, loc.level), Math.min(remain(), 2500), "").catch(
-        () => ""
-      )
     const name =
       loc.name ||
-      (lang === "en" ? (await geo()) || caiyunName : caiyunName || (await geo())) ||
+      (lang === "en" ? geoInfo.name || caiyunName : caiyunName || geoInfo.name) ||
       cache?.name ||
       UI_TEXT[lang].here
 
@@ -402,7 +531,7 @@ export async function loadWeather(options?: {
       data,
       name,
       fetchedAt: Date.now(),
-      every: refreshEvery(st.provider, data.result, lang),
+      every: refreshEvery(activeProvider, data.result, lang),
     }
     writeCache(cacheKey, out)
     return out
@@ -469,6 +598,10 @@ export async function searchPlaces(query: string, lang: Lang): Promise<SavedPlac
 /** 校验和风或彩云密钥 */
 export async function testCredentials(st: Settings): Promise<{ ok: boolean; message: string }> {
   try {
+    if (st.provider === "apple") {
+      await fetchAppleWeather({ lng: 139.7671, lat: 35.6812 }, 8000)
+      return { ok: true, message: "Apple 天气可用（无需密钥）！" }
+    }
     if (st.provider === "qweather") {
       const host = st.qweatherHost.trim().replace(/^https?:\/\//, "").replace(/[\/?#].*$/, "")
       const key = st.qweatherKey.trim()

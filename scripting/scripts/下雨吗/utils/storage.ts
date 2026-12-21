@@ -77,7 +77,7 @@ export function loadSettings(): Settings {
       qweatherHost,
       qweatherKey,
       places: Array.isArray(raw.places) ? raw.places : [],
-      provider: raw.provider === "caiyun" ? "caiyun" : "qweather",
+      provider: raw.provider === "caiyun" ? "caiyun" : raw.provider === "apple" ? "apple" : "qweather",
       artLevel:
         raw.artLevel === "off" || raw.artLevel === "soft" || raw.artLevel === "medium" || raw.artLevel === "bold"
           ? raw.artLevel
@@ -121,6 +121,7 @@ export function writeLastGps(g: CachedGps): void {
 }
 
 export function hasCredentials(s: Settings): boolean {
+  if (s.provider === "apple") return true
   if (s.provider === "qweather") return Boolean(s.qweatherHost.trim() && s.qweatherKey.trim())
   return Boolean(s.caiyunToken.trim())
 }

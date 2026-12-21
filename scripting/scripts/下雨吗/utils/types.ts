@@ -1,4 +1,4 @@
-export type Provider = "qweather" | "caiyun"
+export type Provider = "qweather" | "caiyun" | "apple"
 export type LangPref = "zh" | "en" | "auto"
 export type Lang = "zh" | "en"
 export type ArtLevel = "off" | "soft" | "medium" | "bold"
