@@ -24,7 +24,6 @@ export interface Env {
   QUIET_TO?: string
   COOLDOWN_HOURS?: string
   PUSH_BASE_URL?: string
-  REMOTE_START_PATH?: string
 
   // Secrets（通过 wrangler secret put 设置）
   SCRIPTING_PUSH_KEY: string
@@ -88,6 +87,18 @@ function sampleCurve(m: number[], bins = 20): number[] {
   })
 }
 
+async function fetchJsonSafe(url: string, init?: RequestInit): Promise<{ status: number; ok: boolean; json: any; text: string }> {
+  const res = await fetch(url, { ...(init || {}), signal: AbortSignal.timeout(10000) })
+  const text = await res.text()
+  let json: any = null
+  try {
+    json = text ? JSON.parse(text) : null
+  } catch {
+    json = null
+  }
+  return { status: res.status, ok: res.ok, json, text }
+}
+
 async function fetchQWeatherMinutely(env: Env, lng: number, lat: number): Promise<RainCheck> {
   const host = (env.QWEATHER_HOST || "").trim().replace(/^https?:\/\//, "").replace(/[\/?#].*$/, "")
   const key = (env.QWEATHER_KEY || "").trim()
@@ -95,12 +106,15 @@ async function fetchQWeatherMinutely(env: Env, lng: number, lat: number): Promis
 
   const headers = { "X-QW-Api-Key": key }
   const [curRes, minRes] = await Promise.all([
-    fetch(`https://${host}/weather/v1/current/${lat.toFixed(2)}/${lng.toFixed(2)}?lang=zh`, { headers }),
-    fetch(`https://${host}/v7/minutely/5m?location=${lng.toFixed(2)},${lat.toFixed(2)}&lang=zh`, { headers }),
+    fetchJsonSafe(`https://${host}/weather/v1/current/${lat.toFixed(2)}/${lng.toFixed(2)}?lang=zh`, { headers }),
+    fetchJsonSafe(`https://${host}/v7/minutely/5m?location=${lng.toFixed(2)},${lat.toFixed(2)}&lang=zh`, { headers }),
   ])
-  const cur: any = await curRes.json()
-  const min: any = await minRes.json()
-  if (curRes.status >= 400 || cur?.error) throw new Error(`和风实况失败：HTTP ${curRes.status}`)
+  const cur = curRes.json
+  const min = minRes.json
+  if (curRes.status >= 400 || !cur || cur?.error) throw new Error(`和风实况失败：HTTP ${curRes.status}`)
+  if (minRes.status >= 400 || !min || min?.error || (min?.code && min.code !== "200")) {
+    throw new Error(`和风分钟级失败：HTTP ${minRes.status}${min?.code ? ` (code ${min.code})` : ""}`)
+  }
 
   const temp = parseFloat(cur?.temperature?.value ?? "0") || 0
   const pts: any[] = Array.isArray(min?.minutely) ? min.minutely.slice(0, 24) : []
@@ -117,15 +131,20 @@ async function fetchQWeatherMinutely(env: Env, lng: number, lat: number): Promis
 async function fetchCaiyunMinutely(env: Env, lng: number, lat: number): Promise<RainCheck> {
   const token = (env.CAIYUN_TOKEN || "").trim()
   if (!token) throw new Error("缺少 CAIYUN_TOKEN")
-  const res = await fetch(
+  const res = await fetchJsonSafe(
     `https://api.caiyunapp.com/v2.6/${token}/${lng.toFixed(4)},${lat.toFixed(4)}/weather?dailysteps=1&hourlysteps=6&unit=metric:v2&lang=zh_CN`
   )
-  const data: any = await res.json()
-  if (data?.status !== "ok" || !data?.result) throw new Error(`彩云请求失败：${data?.error || data?.status}`)
+  const data = res.json
+  if (res.status >= 400 || data?.status !== "ok" || !data?.result) {
+    throw new Error(`彩云请求失败：${data?.error || data?.status || `HTTP ${res.status}`}`)
+  }
   const r = data.result
   const temp = Number(r.realtime?.temperature ?? 0)
   const sky = String(r.realtime?.skycon || "")
-  const snow = /SNOW/.test(sky)
+  const nextHourlySnow = Array.isArray(r.hourly?.skycon)
+    ? r.hourly.skycon.slice(0, 2).some((h: any) => /SNOW/.test(String(h?.value || "")))
+    : false
+  const snow = /SNOW/.test(sky) || nextHourlySnow
   const m2h: number[] = Array.isArray(r.minutely?.precipitation_2h) ? r.minutely.precipitation_2h.slice(0, 120) : []
   return analyzeMinutely(m2h, temp, snow)
 }
@@ -168,7 +187,8 @@ async function sendNotificationPush(env: Env, title: string, body: string): Prom
 async function sendRemoteStartLiveActivity(
   env: Env,
   state: Record<string, unknown>,
-  alert: { title: string; body: string }
+  alert: { title: string; body: string },
+  idempotencyKey?: string
 ): Promise<{ ok: boolean; status: number; text: string } | null> {
   if (!env.START_TARGET_ID || !env.TEMPLATE_VERSION) return null
   const senderKey = (env.REMOTE_SENDER_KEY || env.SCRIPTING_PUSH_KEY || "").trim()
@@ -185,8 +205,9 @@ async function sendRemoteStartLiveActivity(
       template_version: env.TEMPLATE_VERSION,
       state,
       alert,
-      idempotency_key: `rain-${crypto.randomUUID()}`,
+      idempotency_key: idempotencyKey || `rain-${crypto.randomUUID()}`,
     }),
+    signal: AbortSignal.timeout(10000),
   })
   return { ok: res.ok, status: res.status, text: await res.text() }
 }
@@ -239,7 +260,10 @@ async function runCheck(env: Env, options?: { dry?: boolean; ignoreQuiet?: boole
     curve: check.curve,
   }
 
-  const liveRes = await sendRemoteStartLiveActivity(env, state, { title, body })
+  // 按冷却时间桶生成幂等键，即使未绑定 KV 也能减少同一场雨重复唤醒灵动岛
+  const bucket = Math.floor(now / (Math.max(1, cooldownHours) * 3600 * 1000))
+  const idempKey = `rain-${env.START_TARGET_ID || "default"}-${bucket}`
+  const liveRes = await sendRemoteStartLiveActivity(env, state, { title, body }, idempKey)
   // 如果未配置远程启动或远程启动失败，自动回退发送标准推送通知
   const pushRes = !liveRes || !liveRes.ok ? await sendNotificationPush(env, title, body) : null
 
@@ -261,38 +285,53 @@ export default {
       return Response.json({ ok: true, time: new Date().toISOString(), beijingHour: beijingHour() })
     }
 
-    if (env.ADMIN_SECRET && url.searchParams.get("secret") !== env.ADMIN_SECRET) {
+    if (!env.ADMIN_SECRET) {
+      return Response.json({ error: "ADMIN_SECRET not configured" }, { status: 403 })
+    }
+    const authHeader = request.headers.get("Authorization") || ""
+    const bearer = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : ""
+    const provided = bearer || url.searchParams.get("secret") || ""
+    if (provided !== env.ADMIN_SECRET) {
       return Response.json({ error: "unauthorized" }, { status: 401 })
     }
 
     if (url.pathname === "/test") {
-      const place = env.PLACE_NAME || "上海市"
-      const now = Date.now()
-      const demoCurve = Array.from({ length: 20 }, (_, i) => (i < 4 ? 0 : +(0.25 + (i - 4) * 0.045).toFixed(3)))
-      const liveRes = await sendRemoteStartLiveActivity(
-        env,
-        {
-          place,
-          title: "一会会下雨",
-          sub: "大约 20 分钟后开始",
-          icon: "umbrella.fill",
-          startTime: now,
-          targetTime: now + 20 * 60000,
-          mode: "start",
-          snow: false,
-          temp: 9,
-          curve: demoCurve,
-        },
-        { title: "下雨吗 · 测试推送", body: `${place}大约 20 分钟后开始下雨，远程推送链路已通！` }
-      )
-      const pushRes = await sendNotificationPush(env, "下雨吗 · 测试推送", `${place}远程推送链路已通！`)
-      return Response.json({ liveRes, pushRes })
+      try {
+        const place = env.PLACE_NAME || "上海市"
+        const now = Date.now()
+        const demoCurve = Array.from({ length: 20 }, (_, i) => (i < 4 ? 0 : +(0.25 + (i - 4) * 0.045).toFixed(3)))
+        const liveRes = await sendRemoteStartLiveActivity(
+          env,
+          {
+            place,
+            title: "一会会下雨",
+            sub: "大约 20 分钟后开始",
+            icon: "umbrella.fill",
+            startTime: now,
+            targetTime: now + 20 * 60000,
+            mode: "start",
+            snow: false,
+            temp: 9,
+            curve: demoCurve,
+          },
+          { title: "下雨吗 · 测试推送", body: `${place}大约 20 分钟后开始下雨，远程推送链路已通！` }
+        )
+        const pushRes = await sendNotificationPush(env, "下雨吗 · 测试推送", `${place}远程推送链路已通！`)
+        return Response.json({ liveRes, pushRes })
+      } catch (e) {
+        return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 502 })
+      }
     }
 
     if (url.pathname === "/check") {
-      const dry = url.searchParams.get("dry") === "1"
-      const res = await runCheck(env, { dry, ignoreQuiet: true })
-      return Response.json(res)
+      try {
+        const dry = url.searchParams.get("dry") === "1"
+        const ignoreQuiet = url.searchParams.get("force") === "1"
+        const res = await runCheck(env, { dry, ignoreQuiet })
+        return Response.json(res)
+      } catch (e) {
+        return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 502 })
+      }
     }
 
     return Response.json({

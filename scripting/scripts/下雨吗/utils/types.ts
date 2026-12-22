@@ -7,6 +7,11 @@ export interface SavedPlace {
   name: string
   lng: number
   lat: number
+  /** 原始 WGS-84 坐标（供 Apple WeatherKit 与反地理编码使用，避免境外被 GCJ-02 偏移） */
+  wgsLng?: number
+  wgsLat?: number
+  /** ISO 国家/地区码（如 CN / HK / JP / US），持久化后避免小组件每次串行反查 */
+  countryCode?: string
   custom?: boolean
   level?: "city" | "district"
   names?: { zh?: string; en?: string }
@@ -78,6 +83,8 @@ export interface WeatherResult {
     adcodes?: Array<{ name: string }>
   }
   snowHint?: boolean
+  /** 目标地点当前是否为夜间（优先由 Apple WeatherKit isDaylight 提供，避免跨时区昼夜颠倒） */
+  isNightNow?: boolean
 }
 
 export interface WeatherPayload {
@@ -85,6 +92,7 @@ export interface WeatherPayload {
     status: string
     server_time: number
     qwAstroDate?: string
+    qwAstroCoord?: string
     result: WeatherResult
   }
   name: string
@@ -121,6 +129,8 @@ export interface LiveActivityState {
   mode: "start" | "stop"
   snow: boolean
   temp: number
-  /** 未来 2 小时雨势迷你波形（12 个 0~1 采样点） */
+  /** 未来 2 小时雨势迷你波形（10~20 个 0~1 采样点） */
   curve?: number[]
+  /** 界面语言（默认 zh） */
+  lang?: Lang
 }

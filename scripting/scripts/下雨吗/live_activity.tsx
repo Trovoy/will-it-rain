@@ -29,10 +29,34 @@ function fmtApproxTime(ts: number): string {
 }
 
 const builder: LiveActivityUIBuilder<LiveActivityState> = (state) => {
+  const en = state.lang === "en"
   const accent = state.snow ? "#7CC4FF" : "#5AA0FF"
   const expectedTime = fmtApproxTime(state.targetTime)
-  const modeLabel = state.mode === "stop" ? "预计停雨" : state.snow ? "预计降雪" : "预计降雨"
-  const compactTip = state.mode === "stop" ? "雨快停啦" : state.snow ? "注意保暖哦" : "出门记得带伞"
+  const modeLabel = en
+    ? state.mode === "stop"
+      ? "Stops around"
+      : state.snow
+        ? "Snow around"
+        : "Rain around"
+    : state.mode === "stop"
+      ? "预计停雨"
+      : state.snow
+        ? "预计降雪"
+        : "预计降雨"
+  const compactTip = en
+    ? state.mode === "stop"
+      ? "Clearing soon"
+      : state.snow
+        ? "Dress warmly"
+        : "Take an umbrella"
+    : state.mode === "stop"
+      ? "雨快停啦"
+      : state.snow
+        ? "注意保暖哦"
+        : "出门记得带伞"
+  const axisNow = en ? "Now" : "现在"
+  const axis1h = en ? "1 h" : "1 小时"
+  const axis2h = en ? "2 h" : "2 小时"
 
   const iconBadge = (size: number, iconSize: number) => (
     <ZStack frame={{ width: size, height: size }}>
@@ -80,15 +104,15 @@ const builder: LiveActivityUIBuilder<LiveActivityState> = (state) => {
         {showAxis ? (
           <HStack>
             <Text font={10} fontWeight="medium" fontDesign="rounded" foregroundStyle="secondaryLabel">
-              现在
+              {axisNow}
             </Text>
             <Spacer />
             <Text font={10} fontWeight="medium" fontDesign="rounded" foregroundStyle="secondaryLabel">
-              1 小时
+              {axis1h}
             </Text>
             <Spacer />
             <Text font={10} fontWeight="medium" fontDesign="rounded" foregroundStyle="secondaryLabel">
-              2 小时
+              {axis2h}
             </Text>
           </HStack>
         ) : null}
@@ -191,6 +215,7 @@ const builder: LiveActivityUIBuilder<LiveActivityState> = (state) => {
 export const RainCountdownActivity = LiveActivity.register<LiveActivityState>("RainCountdownActivity", builder)
 
 const LIVE_DEMO_FLAG = "rain_live_activity_demo_v1"
+const LIVE_PLACE_KEY = "rain_live_activity_place_v1"
 
 export async function prepareRainRemoteStart(sample: LiveActivityState): Promise<{
   startTargetId: string
@@ -208,45 +233,72 @@ export async function prepareRainRemoteStart(sample: LiveActivityState): Promise
 
 export async function startRainLiveActivity(state: LiveActivityState, isDemo = false): Promise<boolean> {
   Storage.set(LIVE_DEMO_FLAG, isDemo)
+  Storage.set(LIVE_PLACE_KEY, state.place || "")
   const activity = RainCountdownActivity()
-  return await activity.start(state)
+  return await activity.start(state, { staleDate: state.targetTime + 15 * 60000 })
 }
 
 export async function endAllRainLiveActivities(): Promise<void> {
   try {
     Storage.set(LIVE_DEMO_FLAG, false)
+    Storage.set(LIVE_PLACE_KEY, "")
     await LiveActivity.endAllActivities({ dismissTimeInterval: 0 })
   } catch {
     // ignore if no active live activity
   }
 }
 
-/** 小组件后台刷新时联动更新正在运行中的真实灵动岛（演示模式不覆盖） */
+/** 小组件后台刷新时联动更新正在运行中的真实灵动岛（演示模式不覆盖，且只更新同地点活动避免多组件误杀） */
 export async function syncActiveRainLiveActivity(payload: WeatherPayload, lang: Lang): Promise<void> {
   try {
     if (Storage.get<boolean>(LIVE_DEMO_FLAG)) return
     const ids = await LiveActivity.getAllActivitiesIds()
     if (!ids.length) return
+    const trackedPlace = Storage.get<string>(LIVE_PLACE_KEY) || ""
     const r = projectResult(payload.data.result, payload.fetchedAt)
     const info = verdict(r, lang)
     const mins = info.start ?? info.stop
     for (const id of ids) {
       const act = await LiveActivity.from<LiveActivityState>(id, "RainCountdownActivity")
       if (!act) continue
+      // 若为远程管理的活动，先读快照获取 expectedRevision 与地点名
+      let expectedRevision: number | undefined
+      let remotePlace = ""
+      try {
+        const snap = await act.remoteUpdates.getSnapshot()
+        if (snap && typeof (snap as { revision?: number }).revision === "number") {
+          expectedRevision = (snap as { revision?: number }).revision
+        }
+        const snapState = (snap as { state?: Partial<LiveActivityState> })?.state
+        if (snapState?.place) remotePlace = snapState.place
+      } catch {
+        // 非远程活动或无快照时忽略
+      }
+      const ownerPlace = remotePlace || trackedPlace
+      if (ownerPlace && payload.name && ownerPlace !== payload.name) continue
+
       if (mins && mins > 0) {
         const now = Date.now()
-        await act.update({
-          place: payload.name,
-          title: info.title,
-          sub: info.sub,
-          icon: info.icon,
-          startTime: now,
-          targetTime: now + mins * 60000,
-          mode: info.stop ? "stop" : "start",
-          snow: info.snow,
-          temp: r.realtime.temperature,
-          curve: rainCurveSamples(r, 20) || undefined,
-        })
+        const targetTime = now + mins * 60000
+        await act.update(
+          {
+            place: payload.name,
+            title: info.title,
+            sub: info.sub,
+            icon: info.icon,
+            startTime: now,
+            targetTime,
+            mode: info.stop ? "stop" : "start",
+            snow: info.snow,
+            temp: r.realtime.temperature,
+            curve: rainCurveSamples(r, 20) || undefined,
+            lang,
+          },
+          {
+            staleDate: targetTime + 15 * 60000,
+            ...(expectedRevision != null ? { expectedRevision } : {}),
+          }
+        )
       } else {
         await act.end(undefined, { dismissTimeInterval: 0 })
       }

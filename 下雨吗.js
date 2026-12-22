@@ -386,8 +386,7 @@ function tapRequested(cache) {
 
 async function runInApp() {
   if (!hasCredentials(loadSettings().provider)) {
-    const ok = await askCredentials(loadSettings().provider)
-    if (!ok) return
+    await providerMenu()
   }
   while (true) {
     const st = loadSettings()
@@ -808,7 +807,7 @@ function loadSettings() {
       }
     }
   } catch (e) {}
-  return { defaultPlace: "", places: [], lang: "zh", provider: "caiyun", notify: true, art: true, artLevel: "medium" }
+  return { defaultPlace: "", places: [], lang: "zh", provider: "qweather", notify: true, art: true, artLevel: "medium" }
 }
 function saveSettings(s) {
   FileManager.local().writeString(settingsPath(), JSON.stringify(s))
@@ -854,7 +853,7 @@ async function searchPlace() {
   try {
     const al = resolveLang() === "en" ? "en,zh-CN" : "zh-CN,en"
     const req = new Request(`https://nominatim.openstreetmap.org/search?format=json&limit=8&namedetails=1&accept-language=${al}&q=` + encodeURIComponent(text))
-    req.headers = { "User-Agent": "ScriptableRainWidget/1.0" }
+    req.headers = { "User-Agent": "WillItRain-Scriptable/1.0 (https://github.com/Trovoy/will-it-rain)" }
     req.timeoutInterval = 15
     results = await req.loadJSON()
   } catch (e) {
@@ -1138,10 +1137,16 @@ async function fetchQWeather(loc, cache) {
     return json
   }
 
-  // 日出日落一天只取一次
+  // 日出日落一天只取一次（跨城位移超过 1° 时重新拉取）
   const today = localIso(new Date()).slice(0, 10)
+  const astroCoord = `${loc.lat.toFixed(1)},${loc.lng.toFixed(1)}`
   const old = cache && cache.data
-  const keepDaily = old && old.qwAstroDate === today && old.result && old.result.daily
+  const sameAstroArea = (() => {
+    if (!old || !old.qwAstroCoord) return false
+    const parts = String(old.qwAstroCoord).split(",").map(Number)
+    return !isNaN(parts[0]) && !isNaN(parts[1]) && Math.abs(parts[0] - loc.lat) < 1 && Math.abs(parts[1] - loc.lng) < 1
+  })()
+  const keepDaily = Boolean(old && old.qwAstroDate === today && sameAstroArea && old.result && old.result.daily)
 
   const [cur, hourly, minutely, alerts, daily] = await Promise.all([
     get(`/weather/v1/current/${lat}/${lng}?lang=${lang}`),
@@ -1154,6 +1159,7 @@ async function fetchQWeather(loc, cache) {
     status: "ok",
     server_time: Math.floor(Date.now() / 1000),
     qwAstroDate: today,
+    qwAstroCoord: astroCoord,
     result: qwToCaiyun(cur, hourly, minutely, alerts, keepDaily ? old.result.daily : qwDaily(daily)),
   }
 }
@@ -1355,6 +1361,11 @@ function writeCache(key, obj) {
     try { if (fm.fileExists(p)) all = JSON.parse(fm.readString(p)) || {} } catch (e) {}
     if (all.data) all = {} // 旧版本的单地点缓存，直接丢掉
     all[key] = obj
+    const entries = Object.entries(all)
+    if (entries.length > 20) {
+      entries.sort((a, b) => ((b[1] && b[1].fetchedAt) || 0) - ((a[1] && a[1].fetchedAt) || 0))
+      all = Object.fromEntries(entries.slice(0, 20))
+    }
     fm.writeString(p, JSON.stringify(all))
   } catch (e) {}
 }
@@ -1493,6 +1504,7 @@ function whenShort(dt) {
   const h = parseInt(dt.slice(11, 13), 10)
   const h12 = h > 12 ? h - 12 : h
   if (LANG === "en") return h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "AM" : "PM"}`
+  if (h === 0) return "午夜"
   if (h < 6) return `凌晨 ${h} 点`
   if (h < 11) return `上午 ${h} 点`
   if (h < 13) return "中午"
@@ -1512,7 +1524,7 @@ function refreshEvery(provider, r) {
 }
 
 // 把缓存里的预报按“已经过去的分钟数”往前滑动，不改动原缓存对象：
-//   · 分钟级裁掉已过去的分钟，剩余不足 30 分钟则放弃分钟级（不再拿过期雷达误导）；剩余部分末尾补 0 保持 120 分钟刻度不变
+//   · 分钟级裁掉已过去的分钟，剩余不足 30 分钟则放弃分钟级（不在数据层补 0，避免持续大雨被误判为停雨）
 //   · 逐小时裁掉已经过去整小时的条目
 function projectResult(r, fetchedAt) {
   if (DEMO || !fetchedAt) return r
@@ -1521,12 +1533,7 @@ function projectResult(r, fetchedAt) {
   let minutely = r.minutely
   if (minutely && Array.isArray(minutely.precipitation_2h) && minutely.precipitation_2h.length) {
     const rest = minutely.precipitation_2h.slice(elapsedMin)
-    if (rest.length >= 30) {
-      const padded = rest.concat(new Array(Math.max(0, 120 - rest.length)).fill(0))
-      minutely = { ...minutely, precipitation_2h: padded }
-    } else {
-      minutely = undefined
-    }
+    minutely = rest.length >= 30 ? { ...minutely, precipitation_2h: rest } : undefined
   }
   let hourly = r.hourly
   if (hourly && Array.isArray(hourly.temperature) && hourly.temperature.length) {
@@ -1534,7 +1541,7 @@ function projectResult(r, fetchedAt) {
     const keep = (arr) => {
       if (!Array.isArray(arr)) return arr
       const idx = arr.findIndex((x) => { const t = Date.parse(x && x.datetime); return !isNaN(t) && t >= cutoff })
-      return idx > 0 ? arr.slice(idx) : arr
+      return idx < 0 ? [] : idx > 0 ? arr.slice(idx) : arr
     }
     hourly = {
       ...hourly,
@@ -1543,14 +1550,18 @@ function projectResult(r, fetchedAt) {
       precipitation: keep(hourly.precipitation),
     }
   }
-  return { ...r, minutely, hourly }
+  let realtime = r.realtime
+  if (elapsedMin >= 30 && !minutely && realtime && realtime.precipitation) {
+    realtime = { ...realtime, precipitation: undefined }
+  }
+  return { ...r, realtime, minutely, hourly }
 }
 
-// 快下雨提醒：只在小组件正常重画时判断（点击运行、App 里预览、演示数据都不发）
+// 快下雨提醒：只在小组件正常重画时判断（点击运行、App 里预览、演示数据、离线旧缓存都不发）
 const NOTIFY_FILE = "caiyun-rain-notify.json"
 async function maybeNotify(d, info) {
   try {
-    if (DEMO || ACTION_RUN || config.runsInApp || info.start == null || !d.fetchedAt) return
+    if (DEMO || ACTION_RUN || config.runsInApp || info.start == null || !d.fetchedAt || d.offline) return
     if (!loadSettings().notify) return
     const leadMin = info.start // r 已经按 elapsedMin 滑动过，info.start 即距离开始的分钟数
     if (leadMin <= 0 || leadMin > CONFIG.notify.leadMinutes) return
@@ -2156,8 +2167,9 @@ function curveImage(m, W, H, tick) {
   const yOf = (lv) => bottom - lv * (bottom - top)
   const clampY = (y) => Math.min(bottom, Math.max(top, y))
 
-  const n = m.length
-  const raw = m.map(curveLevel)
+  const padded = m.length < 120 ? m.concat(new Array(120 - m.length).fill(0)) : m.slice(0, 120)
+  const n = padded.length
+  const raw = padded.map(curveLevel)
   const R = 15
   const lv = raw.map((_, i) => {
     let sum = 0, wsum = 0
@@ -2221,9 +2233,7 @@ function curveImage(m, W, H, tick) {
 }
 
 // 曲线 + 下面的“现在 / 1 小时 / 2 小时”（小号不写字，只留中间的 1 小时刻度）
-// w 是 centerColumn / tapArea 这种撑满整行的竖排。
-// 曲线图不设固定尺寸，让它按比例撑满整行：Scriptable 的竖排里东西一律靠左，定宽的图只要比实际宽度窄一点就会偏左；
-// 查表估的小组件宽度也跟真机对不上（比如 402pt 宽的新机型）。撑满就两边一样，跟机型无关
+// 使用 fixedRow(innerWidth - 18) 定宽 + 左右弹性空白居中，避免竖排靠左或被 iOS 压缩偏移。
 // 小组件矮（小号边长不到 162pt，比如 375、393 宽的手机）时曲线画矮一点，不然有曲线的那几种天气内容会比空间多 1～2pt
 function curveHeight(fam) {
   const tight = widgetWidth("small") < 162
@@ -2263,12 +2273,13 @@ function lockScreenWidget(w, d, r, info, fam) {
   }
   if (fam === "accessoryCircular") {
     const sym = SFSymbol.named(info.rainy ? "umbrella.fill" : icon(r.realtime.skycon)[0])
-    const ic = w.addImage(sym.image)
+    w.addSpacer()
+    const ic = centerRow(w).addImage(sym.image)
     ic.imageSize = new Size(22, 22)
-    ic.centerAlignImage()
-    const t = w.addText(temp)
+    const t = centerRow(w).addText(temp)
     t.font = Font.semiboldRoundedSystemFont(14)
     t.centerAlignText()
+    w.addSpacer()
     return w
   }
   const t = w.addText(info.title)
@@ -2286,9 +2297,11 @@ function errorWidget(msg) {
   const w = new ListWidget()
   w.backgroundColor = Color.dynamic(new Color("#F2F5F9"), new Color("#1C1C1E"))
   const fg = Color.dynamic(new Color("#3A4452"), new Color("#E6EAF0"))
-  addText(w, T().appName, titleFont(16), fg).centerAlignText()
+  w.addSpacer()
+  addText(centerRow(w), T().appName, titleFont(16), fg).centerAlignText()
   w.addSpacer(6)
-  addText(w, msg, textFont(12), fg, 5).centerAlignText()
+  addText(centerRow(w), msg, textFont(12), fg, 5).centerAlignText()
+  w.addSpacer()
   w.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000)
   return w
 }

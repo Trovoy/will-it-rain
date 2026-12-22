@@ -4,7 +4,7 @@
     "zh": "下雨吗？",
     "en": "Will It Rain?"
   },
-  "version": "1.1.0",
+  "version": "1.1.1",
   "icon": "umbrella.fill",
   "color": "#2F7BEA",
   "description": "极简未来几小时降雨预报小组件，支持 Apple 天气零配置/海外自动切换、和风/彩云分钟级降水、桌面原地切地点/刷新、原生设置页与灵动岛降雨倒计时。",

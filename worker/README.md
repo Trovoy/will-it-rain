@@ -32,12 +32,14 @@ npx wrangler secret put QWEATHER_KEY
 # 如果用彩云天气：
 # npx wrangler secret put CAIYUN_TOKEN
 
-# 可选：保护手动调试接口 /test 和 /check 的访问口令
+# 必填（保护 /test 和 /check 接口；未设置时这两个接口会拒绝访问）：
 npx wrangler secret put ADMIN_SECRET
 
-# 可选：在手机「下雨吗」设置页点“注册云端远程启动模板”后，填入复制出的两项：
+# 可选（开启远程唤醒灵动岛）：
+# 在手机「下雨吗」设置页点“注册云端远程启动模板”后，填入复制出的两项，并配置远程更新专用发送密钥：
 # npx wrangler secret put START_TARGET_ID
 # npx wrangler secret put TEMPLATE_VERSION
+# npx wrangler secret put REMOTE_SENDER_KEY
 ```
 
 *(推荐同时建一个免费 KV 记录 3 小时防重复冷却：`npx wrangler kv namespace create RAIN_KV`，把返回的 `id` 填进 `wrangler.toml` 并取消注释。)*
@@ -47,7 +49,7 @@ npx wrangler secret put ADMIN_SECRET
 npm run deploy
 ```
 
-部署完成后会得到一个 `https://rain-push-worker.<你的子域>.workers.dev` 地址，浏览器打开以下链接即可立刻验收：
+部署完成后会得到一个 `https://rain-push-worker.<你的子域>.workers.dev` 地址，支持通过请求头 `Authorization: Bearer <ADMIN_SECRET>` 或 `?secret=<ADMIN_SECRET>` 鉴权：
 - `.../health` — 检查服务是否在线
 - `.../test?secret=你的口令` — 立刻发一条测试推送到手机
-- `.../check?dry=1&secret=你的口令` — 立即试跑一次天气判断（只看结果不推送）
+- `.../check?dry=1&secret=你的口令` — 立即试跑一次天气判断（只看结果不推送；加 `&force=1` 可忽略免打扰时段）

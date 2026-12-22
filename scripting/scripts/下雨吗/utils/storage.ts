@@ -130,8 +130,12 @@ export function resolveLang(s?: Settings): Lang {
   const pref = (s || loadSettings()).lang
   if (pref === "en" || pref === "zh") return pref
   try {
-    const sys = (Device as unknown as { systemLocale?: string; languageCode?: string })
-    const code = String(sys.languageCode || sys.systemLocale || "").toLowerCase()
+    const code = String(
+      (Array.isArray(Device.preferredLanguages) && Device.preferredLanguages[0]) ||
+        Device.systemLanguageCode ||
+        Device.systemLocale ||
+        ""
+    ).toLowerCase()
     if (code) return code.startsWith("zh") ? "zh" : "en"
   } catch {
     // ignore
@@ -155,9 +159,19 @@ export function readCache(key: string): WeatherPayload | null {
   return m[key] || null
 }
 
+const MAX_CACHE_ENTRIES = 20
+
 export function writeCache(key: string, payload: WeatherPayload): void {
   const m = readCacheMap()
   m[key] = payload
+  const entries = Object.entries(m)
+  if (entries.length > MAX_CACHE_ENTRIES) {
+    entries.sort((a, b) => (b[1]?.fetchedAt || 0) - (a[1]?.fetchedAt || 0))
+    const trimmed: CacheMap = {}
+    for (const [k, v] of entries.slice(0, MAX_CACHE_ENTRIES)) trimmed[k] = v
+    Storage.set(CACHE_KEY, trimmed)
+    return
+  }
   Storage.set(CACHE_KEY, m)
 }
 

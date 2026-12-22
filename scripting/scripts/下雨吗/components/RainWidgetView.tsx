@@ -13,7 +13,7 @@ import {
   ZStack,
 } from "scripting"
 import { CyclePlaceIntent, RefreshWeatherIntent } from "../app_intents"
-import type { ArtLevel, Lang, WeatherPayload } from "../utils/types"
+import type { ArtLevel, Lang, WeatherPayload, WeatherResult } from "../utils/types"
 import { artOpacityOf, artSymbolFor, pickTheme, type WidgetTheme } from "../utils/themes"
 import { RULES, UI_TEXT, hhmm, rainCurveSamples, skyIcon, verdict } from "../utils/verdict"
 import { projectResult } from "../utils/weather"
@@ -101,8 +101,8 @@ function CurveView({
   )
 }
 
-function HourStrip({ payload, th, lang }: { payload: WeatherPayload; th: WidgetTheme; lang: Lang }) {
-  const h = payload.data.result.hourly
+function HourStrip({ result, th, lang }: { result: WeatherResult; th: WidgetTheme; lang: Lang }) {
+  const h = result.hourly
   if (!h || !h.temperature?.length) return null
   const n = Math.min(RULES.hours, h.temperature.length)
   const items = Array.from({ length: n }, (_, i) => {
@@ -122,7 +122,7 @@ function HourStrip({ payload, th, lang }: { payload: WeatherPayload; th: WidgetT
             {it.label}
           </Text>
           <Image systemName={it.icon} font={16} foregroundStyle={th.accent} frame={{ height: 18 }} />
-          <Text font={{ name: FONT_BOLD, size: 14 }} foregroundStyle={th.title} lineLimit={1}>
+          <Text font={{ name: FONT_BOLD, size: 14 }} fontWeight="bold" foregroundStyle={th.title} lineLimit={1}>
             {it.temp}
           </Text>
           {items.some((x) => x.prob) ? (
@@ -232,6 +232,7 @@ export function RainWidgetView({
       ) : null}
       <Text
         font={{ name: FONT_BOLD, size: titleSize }}
+        fontWeight="bold"
         foregroundStyle={th.title}
         lineLimit={1}
         minScaleFactor={0.55}
@@ -328,7 +329,7 @@ export function RainWidgetView({
         {isLarge ? (
           <>
             <Spacer />
-            <HourStrip payload={payload} th={th} lang={lang} />
+            <HourStrip result={r} th={th} lang={lang} />
           </>
         ) : null}
 

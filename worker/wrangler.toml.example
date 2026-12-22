@@ -21,8 +21,6 @@ QUIET_TO = "7"
 COOLDOWN_HOURS = "3"
 # Scripting 远程推送服务地址
 PUSH_BASE_URL = "https://push.scripting.fun"
-# 远程启动灵动岛的路径（若 Scripting 文档更新了路径可在此覆写）
-REMOTE_START_PATH = "/v1/remote-updates/live-activities/start"
 
 # 可选（强烈推荐）：绑定 KV 用于记录冷却时间，防止同一场雨每 10 分钟重复推送
 # 创建命令：npx wrangler kv namespace create RAIN_KV

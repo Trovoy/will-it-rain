@@ -122,7 +122,7 @@ async function run(kind, family, inApp) {
         places: [{ name: "家", lng: 121.25, lat: 31.38 }, { name: "公司", lng: 121.5, lat: 31.2 }].filter((p) => kind.includes("default") || p.name === "家"),
       })
       }
-      if (qw) { const p = "/d/caiyun-rain-settings.json"; const cur = p in vfs ? JSON.parse(vfs[p]) : { places: [] }; cur.provider = "qweather"; vfs[p] = JSON.stringify(cur) }
+      if (!process.env.PLACES) { const p = "/d/caiyun-rain-settings.json"; const cur = p in vfs ? JSON.parse(vfs[p]) : { places: [] }; cur.provider = qw ? "qweather" : "caiyun"; vfs[p] = JSON.stringify(cur) }
       if (en) { const p = "/d/caiyun-rain-settings.json"; const cur = p in vfs ? JSON.parse(vfs[p]) : { places: [] }; cur.lang = "en"; vfs[p] = JSON.stringify(cur) }
       return { documentsDirectory: () => "/d", joinPath: (a, b) => a + "/" + b, fileExists: (p) => p in vfs, readString: (p) => vfs[p], writeString: (p, s) => { vfs[p] = s } }
     } },

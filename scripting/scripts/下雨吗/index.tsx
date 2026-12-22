@@ -18,15 +18,16 @@ import {
   VStack,
   Widget,
   useEffect,
+  useRef,
   useState,
 } from "scripting"
 import { RainWidgetView, type WidgetSize } from "./components/RainWidgetView"
 import { endAllRainLiveActivities, prepareRainRemoteStart, startRainLiveActivity } from "./live_activity"
 import { DEMOS, makeDemoPayload } from "./utils/demo"
-import { hasCredentials, latestCache, loadSettings, resolveLang, saveSettings } from "./utils/storage"
+import { latestCache, loadSettings, resolveLang, saveSettings } from "./utils/storage"
 import type { ArtLevel, LangPref, Provider, SavedPlace, Settings, WeatherPayload } from "./utils/types"
 import { rainCurveSamples, verdict } from "./utils/verdict"
-import { loadWeather, projectResult, searchPlaces, testCredentials, wgs84ToGcj02 } from "./utils/weather"
+import { isOutsideChinaMainland, loadWeather, projectResult, searchPlaces, testCredentials, wgs84ToGcj02 } from "./utils/weather"
 
 function SettingsApp() {
   const [st, setSt] = useState<Settings>(() => loadSettings())
@@ -41,12 +42,32 @@ function SettingsApp() {
   const [remoteTargetInfo, setRemoteTargetInfo] = useState<string>("")
 
   const lang = resolveLang(st)
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const update = (patch: Partial<Settings>) => {
-    const next = { ...st, ...patch }
+  const update = (patch: Partial<Settings>, reloadWidget = false) => {
+    // 基于最新持久化存储合并，避免覆盖后台桌面切地点写入的 activePlace
+    const next = { ...loadSettings(), ...patch }
     setSt(next)
     saveSettings(next)
+    if (reloadWidget) Widget.reloadAll()
   }
+
+  // 高频控件（滑条、密钥输入框）防抖持久化，避免每次拖动/按键写 Keychain 与轰炸 Widget.reloadAll()
+  const updateDebounced = (patch: Partial<Settings>, reloadWidget = false, delayMs = 400) => {
+    setSt((prev) => ({ ...prev, ...patch }))
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+    saveTimerRef.current = setTimeout(() => {
+      const next = { ...loadSettings(), ...patch }
+      saveSettings(next)
+      if (reloadWidget) Widget.reloadAll()
+    }, delayMs)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+    }
+  }, [])
 
   const refreshLive = async (force = true) => {
     setBusy(true)
@@ -78,9 +99,22 @@ function SettingsApp() {
   const alerts = livePayload?.data?.result?.alert?.content?.filter((a) => a.title || a.description) || []
 
   const handleTestKey = async () => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current)
+      saveTimerRef.current = null
+    }
+    const merged = {
+      ...loadSettings(),
+      provider: st.provider,
+      qweatherHost: st.qweatherHost,
+      qweatherKey: st.qweatherKey,
+      caiyunToken: st.caiyunToken,
+    }
+    saveSettings(merged)
+    setSt(merged)
     setBusy(true)
     setStatusMsg("正在检测密钥…")
-    const r = await testCredentials(st)
+    const r = await testCredentials(merged)
     setStatusMsg(r.message)
     setBusy(false)
     if (r.ok) {
@@ -109,19 +143,39 @@ function SettingsApp() {
     try {
       const picked = await Location.pickFromMap()
       if (!picked) return
-      const [lng, lat] = wgs84ToGcj02(picked.longitude, picked.latitude)
-      let name = ""
+      const fallbackName = lang === "en" ? "Map Pin" : "地图地点"
+      let name = fallbackName
+      let countryCode = ""
+      let adminArea = ""
+      let country = ""
       try {
-        const geo = await Location.reverseGeocode({ latitude: picked.latitude, longitude: picked.longitude, locale: "zh_CN" })
+        const geo = await Location.reverseGeocode({
+          latitude: picked.latitude,
+          longitude: picked.longitude,
+          locale: lang === "en" ? "en_US" : "zh_CN",
+        })
         const p = Array.isArray(geo) ? geo[0] : geo
-        name = p?.subLocality || p?.locality || p?.name || "地图地点"
+        name = p?.subLocality || p?.locality || p?.name || fallbackName
+        countryCode = String(p?.isoCountryCode || "").toUpperCase()
+        adminArea = String(p?.administrativeArea || "")
+        country = String(p?.country || "")
       } catch {
-        name = "地图地点"
+        name = fallbackName
       }
-      const nextPlaces = st.places.filter((x) => x.name !== name).concat({ name, lng: +lng.toFixed(5), lat: +lat.toFixed(5), custom: true })
-      update({ places: nextPlaces, defaultPlace: name, activePlace: name })
+      const overseas = isOutsideChinaMainland(picked.longitude, picked.latitude, countryCode, adminArea, country)
+      const [lng, lat] = overseas ? [picked.longitude, picked.latitude] : wgs84ToGcj02(picked.longitude, picked.latitude)
+      const curPlaces = loadSettings().places
+      const nextPlaces = curPlaces.filter((x) => x.name !== name).concat({
+        name,
+        lng: +lng.toFixed(5),
+        lat: +lat.toFixed(5),
+        wgsLng: +picked.longitude.toFixed(5),
+        wgsLat: +picked.latitude.toFixed(5),
+        countryCode: countryCode || undefined,
+        custom: true,
+      })
+      update({ places: nextPlaces, defaultPlace: name, activePlace: name }, true)
       setStatusMsg(`已添加地图地点：${name}`)
-      Widget.reloadAll()
     } catch (e) {
       setStatusMsg(`地图选点未完成：${e instanceof Error ? e.message : String(e)}`)
     }
@@ -154,6 +208,7 @@ function SettingsApp() {
           snow: info.snow,
           temp: r.realtime.temperature,
           curve: rainCurveSamples(r, 20) || undefined,
+          lang,
         },
         demoMode
       )
@@ -182,6 +237,7 @@ function SettingsApp() {
         snow: false,
         temp: r.realtime.temperature,
         curve: rainCurveSamples(r, 20) || undefined,
+        lang,
       })
       const summary = `startTargetId=${res.startTargetId}\ntemplateVersion=${res.templateVersion}\nstatus=${res.status}`
       setRemoteTargetInfo(summary)
@@ -333,8 +389,7 @@ function SettingsApp() {
                 max={0.5}
                 step={0.01}
                 onChanged={(v) => {
-                  update({ artOpacity: +Number(v).toFixed(2) })
-                  Widget.reloadAll()
+                  updateDebounced({ artOpacity: +Number(v).toFixed(2) }, true, 350)
                 }}
               />
             </VStack>
@@ -348,38 +403,42 @@ function SettingsApp() {
 
         {/* 5. 地点管理 */}
         <Section header={<Text>地点管理（桌面点地名可原地切换）</Text>}>
-          <Button
-            title={`📍 当前位置${!st.defaultPlace ? "  ✓" : ""}`}
-            action={() => {
-              update({ defaultPlace: "", activePlace: "" })
-              Widget.reloadAll()
-            }}
-          />
-          {st.places.map((p) => (
-            <HStack key={p.name}>
-              <Button
-                title={`🏠 ${p.name}${st.defaultPlace === p.name ? "  ✓" : ""}`}
-                action={() => {
-                  update({ defaultPlace: p.name, activePlace: p.name })
-                  Widget.reloadAll()
-                }}
-              />
-              <Spacer />
-              <Button
-                title="删除"
-                role="destructive"
-                action={() => {
-                  const places = st.places.filter((x) => x.name !== p.name)
-                  update({
-                    places,
-                    defaultPlace: st.defaultPlace === p.name ? "" : st.defaultPlace,
-                    activePlace: st.activePlace === p.name ? "" : st.activePlace,
-                  })
-                  Widget.reloadAll()
-                }}
-              />
-            </HStack>
-          ))}
+          {(() => {
+            const currentActive = st.activePlace === "__gps__" ? "" : st.activePlace || st.defaultPlace
+            return (
+              <>
+                <Button
+                  title={`📍 当前位置${!currentActive ? "  ✓" : ""}`}
+                  action={() => update({ defaultPlace: "", activePlace: "" }, true)}
+                />
+                {st.places.map((p) => (
+                  <HStack key={p.name}>
+                    <Button
+                      title={`🏠 ${p.name}${currentActive === p.name ? "  ✓" : ""}`}
+                      action={() => update({ defaultPlace: p.name, activePlace: p.name }, true)}
+                    />
+                    <Spacer />
+                    <Button
+                      title="删除"
+                      role="destructive"
+                      action={() => {
+                        const cur = loadSettings()
+                        const places = cur.places.filter((x) => x.name !== p.name)
+                        update(
+                          {
+                            places,
+                            defaultPlace: cur.defaultPlace === p.name ? "" : cur.defaultPlace,
+                            activePlace: cur.activePlace === p.name ? "" : cur.activePlace,
+                          },
+                          true
+                        )
+                      }}
+                    />
+                  </HStack>
+                ))}
+              </>
+            )
+          })()}
           <Button title="🗺️ 从地图点选新地点" action={handlePickFromMap} />
           <HStack spacing={8}>
             <TextField title="搜索城市/区县，如 浦东新区" value={searchQuery} onChanged={setSearchQuery} />
@@ -423,19 +482,19 @@ function SettingsApp() {
               <TextField
                 title="API Host，如 abc123.re.qweatherapi.com"
                 value={st.qweatherHost}
-                onChanged={(v) => update({ qweatherHost: v })}
+                onChanged={(v) => updateDebounced({ qweatherHost: v }, false, 600)}
               />
               <SecureField
                 title="API Key"
                 value={st.qweatherKey}
-                onChanged={(v) => update({ qweatherKey: v })}
+                onChanged={(v) => updateDebounced({ qweatherKey: v }, false, 600)}
               />
             </>
           ) : st.provider === "caiyun" ? (
             <SecureField
               title="彩云 API Token"
               value={st.caiyunToken}
-              onChanged={(v) => update({ caiyunToken: v })}
+              onChanged={(v) => updateDebounced({ caiyunToken: v }, false, 600)}
             />
           ) : (
             <Text font={12} foregroundStyle="secondaryLabel">

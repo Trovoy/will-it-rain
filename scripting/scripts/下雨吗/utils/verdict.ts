@@ -198,22 +198,30 @@ export function astroBounds(r: WeatherResult): { sr: number; ss: number; nightSt
   }
   const sr = toMin(astro.sunrise.time)
   const ss = toMin(astro.sunset.time)
-  return { sr, ss, nightStart: Math.max(ss + 30, 18 * 60) }
+  if (isNaN(sr) || isNaN(ss)) return null
+  const nightStart = ss >= sr ? Math.max(ss + 30, 18 * 60) : (ss + 30) % (24 * 60)
+  return { sr, ss, nightStart }
 }
 
 export function isNight(r: WeatherResult, demoNight?: boolean | null): boolean {
   if (demoNight != null) return demoNight
+  if (typeof r.isNightNow === "boolean") return r.isNightNow
   const now = new Date()
   const cur = now.getHours() * 60 + now.getMinutes()
   const b = astroBounds(r)
-  if (b) return cur < b.sr || cur >= b.nightStart
+  if (b) {
+    // 处理跨时区导致日落时刻早于日出时刻（跨零点）的情形
+    if (b.ss < b.sr) return cur >= b.nightStart && cur < b.sr
+    return cur < b.sr || cur >= b.nightStart
+  }
   return cur < 6 * 60 || cur >= 18 * 60
 }
 
 export function isDusk(r: WeatherResult, demoNight?: boolean | null): boolean {
   if (demoNight != null) return false
+  if (typeof r.isNightNow === "boolean") return false
   const b = astroBounds(r)
-  if (!b) return false
+  if (!b || b.ss < b.sr) return false
   const now = new Date()
   const cur = now.getHours() * 60 + now.getMinutes()
   return cur >= b.ss && cur < b.nightStart
@@ -270,6 +278,7 @@ function whenShort(dt: string, lang: Lang): string {
   const h = parseInt(dt.slice(11, 13), 10)
   const h12 = h > 12 ? h - 12 : h
   if (lang === "en") return h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "AM" : "PM"}`
+  if (h === 0) return "午夜"
   if (h < 6) return `凌晨 ${h} 点`
   if (h < 11) return `上午 ${h} 点`
   if (h < 13) return "中午"
@@ -377,10 +386,11 @@ export function curveLevel(v: number): number {
   return 1
 }
 
-/** 提取平滑后的 24 个采样点（每 5 分钟一个，0~1 高度），用于原生 SwiftUI 降水曲线 */
+/** 提取平滑后的采样点（0~1 高度），用于原生 SwiftUI 降水曲线；仅在绘图层补齐 120 分钟轴长，不影响停雨判断 */
 export function rainCurveSamples(r: WeatherResult, bins = 24): number[] | null {
-  const m = r.minutely && Array.isArray(r.minutely.precipitation_2h) ? r.minutely.precipitation_2h.slice(0, 120) : null
-  if (!m || m.length < 30 || !m.some((x) => x >= MIN_T.light)) return null
+  const src = r.minutely && Array.isArray(r.minutely.precipitation_2h) ? r.minutely.precipitation_2h.slice(0, 120) : null
+  if (!src || src.length < 30 || !src.some((x) => x >= MIN_T.light)) return null
+  const m = src.length < 120 ? src.concat(new Array(120 - src.length).fill(0)) : src
   const raw = m.map(curveLevel)
   const n = raw.length
   const R = 8

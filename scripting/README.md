@@ -30,4 +30,4 @@
 - `app_intents.tsx`：桌面交互按钮意图（刷新 / 切换地点）
 - `live_activity.tsx`：灵动岛 & 锁屏降雨倒计时
 - `components/RainWidgetView.tsx`：小 / 中 / 大 / 锁屏小组件 UI
-- `utils/`：数据源（彩云/和风）、降雨判断、配色、缓存与演示数据
+- `utils/`：数据源（和风 / 彩云 / Apple 天气）、降雨判断、配色、缓存与演示数据
